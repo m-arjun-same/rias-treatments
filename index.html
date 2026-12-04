@@ -214,6 +214,20 @@ header.solid .brand,header.solid nav a{color:#4a145e}
 .domino-card span{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(36,16,43,.72));color:#fff;font-size:12px;font-weight:bold;padding:34px 12px 10px}
 .domino-shadow{position:absolute;left:8px;right:8px;bottom:-8px;height:12px;border-radius:50%;background:rgba(74,20,94,.4);filter:blur(8px)}
 @media(max-width:640px){.domino-row{gap:8px}.domino-cell{width:17.5vw;height:44vh}.domino-card span{font-size:10px;padding:26px 6px 8px}}
+
+.one-footer{background:transparent;border-radius:0;margin-top:0;text-align:left;padding:80px clamp(20px,7vw,110px) 40px;color:#2a0a3e}
+.one-top{display:grid;grid-template-columns:1.2fr 1fr;gap:44px;align-items:start}
+.one-brand{font-family:Georgia,serif;font-size:22px;color:#3d1157}
+.one-head{font-family:Arial,sans-serif;font-weight:700;letter-spacing:-.03em;font-size:clamp(38px,5.4vw,68px);line-height:1.02;margin:22px 0 16px;color:#2a0a3e}
+.one-sub{color:#6b3a7a;line-height:1.65;max-width:460px;margin:0 0 26px}
+.one-links{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.one-links h4{margin:0 0 14px;font-size:13px;color:#7a4a12}
+.one-links a{display:block;color:#3d1157;text-decoration:none;margin:0 0 10px;font-size:15px}
+.one-links a:hover{text-decoration:underline}
+#riaBreak{width:100%;height:clamp(180px,30vw,340px);display:block;cursor:pointer;touch-action:pan-y}
+.one-note{text-align:center;color:#6b3a7a;font-size:13px;margin:6px 0 0}
+.one-badges{display:flex;gap:18px;flex-wrap:wrap;color:#6b3a7a;font-size:13px;margin-top:34px}
+@media(max-width:760px){.one-top{grid-template-columns:1fr}.one-links{grid-template-columns:repeat(3,1fr);gap:14px}}
 @media(hover:none){.lens{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero h1 span{opacity:1;transform:none}}
 </style></head><body>
@@ -316,27 +330,23 @@ header.solid .brand,header.solid nav a{color:#4a145e}
  </div>
 </div>
 
-<footer class="glass-footer" id="glassFooter">
- <img class="bgimg" src="assets/clinic.webp" alt="">
- <div class="glass-panel" id="glassPanel">
-  <div class="lens" id="lens"></div>
-  <div class="glass-top">
-   <div>
-    <div class="glass-brand"><span class="mark2">R</span> Ria's Beauty Corner</div>
-    <div class="glass-head">Make room for<br>what matters.</div>
-    <p class="glass-sub">Thoughtful treatments for skin, brows, hair and nails in the heart of Limerick.</p>
-    <a class="wa-pill" href="https://wa.me/353899811760" target="_blank" rel="noopener"><span>Book on WhatsApp</span><span class="go">→</span></a>
-    <div class="glass-note">1 Upper William Street, Limerick City, V94 DX3E</div>
-   </div>
-   <div class="glass-links">
-    <div><h4>Explore</h4><a href="index.html">Home</a><a href="#about">About</a><a href="#reviews">Reviews</a></div>
-    <div><h4>Treatments</h4><a href="treatments.html">Featured</a><a href="treatments.html">Aesthetics &amp; PRP</a><a href="treatments.html">All Treatments</a></div>
-    <div><h4>Follow</h4><a href="https://www.instagram.com/riasbeautycornerltd" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/353899811760" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:Riabeautycorner@gmail.com">Email</a></div>
-   </div>
+<footer class="one-footer" id="oneFooter">
+ <div class="one-top">
+  <div>
+   <div class="one-brand">Ria's Beauty Corner</div>
+   <div class="one-head">Make room for<br>what matters.</div>
+   <p class="one-sub">Thoughtful treatments for skin, brows, hair and nails in the heart of Limerick. 1 Upper William Street, Limerick City, V94 DX3E.</p>
+   <a class="pill solid" href="https://wa.me/353899811760" target="_blank" rel="noopener">Book on WhatsApp</a>
   </div>
-  <div class="glass-badges"><span>© 2026 Ria's Beauty Corner</span><span>• Limerick, Ireland</span></div>
-  <div class="wordmark" aria-hidden="true">Ria's</div>
+  <div class="one-links">
+   <div><h4>Explore</h4><a href="index.html">Home</a><a href="#about">About</a><a href="#reviews">Reviews</a></div>
+   <div><h4>Treatments</h4><a href="treatments.html">Featured</a><a href="treatments.html">Aesthetics &amp; PRP</a><a href="treatments.html">All Treatments</a></div>
+   <div><h4>Follow</h4><a href="https://www.instagram.com/riasbeautycornerltd" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/353899811760" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:Riabeautycorner@gmail.com">Email</a></div>
+  </div>
  </div>
+ <canvas id="riaBreak" aria-label="Ria's — tap to break into pieces"></canvas>
+ <p class="one-note">Tap RIA'S — it breaks into pieces, then comes back together.</p>
+ <div class="one-badges"><span>© 2026 Ria's Beauty Corner</span><span>Limerick, Ireland</span></div>
 </footer>
 
 <script>
@@ -411,20 +421,6 @@ document.getElementById('carPrev').onclick=()=>carStep(-1);
 let carTimer=setInterval(()=>carStep(1),4200);
 cardsEl.addEventListener('pointerdown',()=>{clearInterval(carTimer);carTimer=setInterval(()=>carStep(1),7000)},{passive:true});
 
-
-const panel=document.getElementById('glassPanel'),lens=document.getElementById('lens');
-panel.addEventListener('pointermove',e=>{
- const r=panel.getBoundingClientRect();
- lens.style.left=(e.clientX-r.left)+'px';lens.style.top=(e.clientY-r.top)+'px';lens.style.opacity='1';
-});
-panel.addEventListener('pointerleave',()=>lens.style.opacity='0');
-panel.addEventListener('pointerdown',e=>{
- if(e.target.closest('a'))return;
- const r=panel.getBoundingClientRect();
- const rip=document.createElement('span');rip.className='ripple';
- rip.style.left=(e.clientX-r.left)+'px';rip.style.top=(e.clientY-r.top)+'px';
- panel.appendChild(rip);setTimeout(()=>rip.remove(),1150);
-});
 
 const TILT=[
  ['Lip Filler','from €150','assets/lip.webp','50% 22%'],
@@ -505,4 +501,66 @@ function domPaint(){
 }
 addEventListener('scroll',()=>requestAnimationFrame(domPaint),{passive:true});
 addEventListener('resize',domPaint);domPaint();
+
+</script>
+<script src="assets/three.min.js"></script>
+<script>
+(function(){
+ const canvas=document.getElementById('riaBreak');
+ if(!canvas||typeof THREE==='undefined')return;
+ const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+ const scene=new THREE.Scene();
+ const camera=new THREE.PerspectiveCamera(45,2,0.1,100);camera.position.z=14;
+ let points,base,dirs,geo;
+ const palette=[new THREE.Color('#4a145e'),new THREE.Color('#9a6b1f'),new THREE.Color('#c2187a'),new THREE.Color('#7b2d8b')];
+ function build(){
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  camera.aspect=w/h;camera.updateProjectionMatrix();
+  const c=document.createElement('canvas');c.width=900;c.height=300;
+  const x=c.getContext('2d');x.fillStyle='#000';x.font='900 210px Arial';x.textAlign='center';x.textBaseline='middle';
+  x.fillText("RIA'S",450,158);
+  const data=x.getImageData(0,0,900,300).data;
+  const pos=[],col=[];base=[];dirs=[];
+  const step=3;
+  for(let py=0;py<300;py+=step)for(let px=0;px<900;px+=step){
+   if(data[(py*900+px)*4+3]>120){
+    const bx=(px/900-0.5)*15,by=(0.5-py/300)*5;
+    base.push(bx,by,0);
+    const a=Math.random()*Math.PI*2,d=1.2+Math.random()*3.4;
+    dirs.push(Math.cos(a)*d,Math.sin(a)*d,(Math.random()-0.5)*4);
+    pos.push(bx,by,0);
+    const cc=palette[Math.floor(Math.random()*palette.length)];
+    col.push(cc.r,cc.g,cc.b);
+   }
+  }
+  geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+  if(points){scene.remove(points);points.geometry.dispose()}
+  points=new THREE.Points(geo,new THREE.PointsMaterial({size:w<560?0.11:0.085,vertexColors:true,transparent:true,opacity:0.96}));
+  scene.add(points);
+ }
+ build();addEventListener('resize',build);
+ let breakT=0,target=0,auto=0;
+ canvas.addEventListener('pointerdown',()=>{target=target?0:1});
+ canvas.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')target=0.55});
+ canvas.addEventListener('pointerleave',()=>{target=0});
+ new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!auto){auto=1;target=1;setTimeout(()=>target=0,1500)}})},{threshold:.4}).observe(canvas);
+ (function tick(t){
+  requestAnimationFrame(tick);
+  breakT+=(target-breakT)*0.045;
+  const arr=geo.attributes.position.array;
+  const wave=Math.sin(t*0.0012)*0.05;
+  for(let i=0;i<arr.length;i+=3){
+   const k=breakT*breakT;
+   arr[i]=base[i]+dirs[i]*k;
+   arr[i+1]=base[i+1]+dirs[i+1]*k+wave*(1-k);
+   arr[i+2]=dirs[i+2]*k;
+  }
+  geo.attributes.position.needsUpdate=true;
+  points.rotation.y=Math.sin(t*0.0004)*0.06;
+  renderer.render(scene,camera);
+ })(0);
+})();
 </script></body></html>
