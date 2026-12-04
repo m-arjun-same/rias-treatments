@@ -253,7 +253,7 @@ header.solid .brand,header.solid nav a{color:#4a145e}
 .review .rpuzzle{position:absolute;right:18px;bottom:14px;font-size:64px;line-height:1;color:#d97706;transform:rotate(-18deg)}
 .review{overflow:visible}
 
-.globe-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;max-width:1180px;margin:40px auto 0;text-align:left}
+.globe-wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;max-width:1180px;margin:40px auto 0;text-align:left}
 .globe-box{position:relative;width:min(480px,88vw);aspect-ratio:1;margin:auto;touch-action:pan-y;cursor:grab}
 .globe-box canvas{width:100%;height:100%;display:block}
 .gpin{position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;border:2px solid #fff;background:#4a145e;color:#fff;font-family:Georgia,serif;font-size:18px;display:grid;place-items:center;box-shadow:0 6px 18px rgba(74,20,94,.35);cursor:pointer;padding:0}
@@ -336,7 +336,11 @@ header.solid .brand,header.solid nav a{color:#4a145e}
 <div class="pin-wrap" id="reviewWrap"><section class="reviews pin" id="reviews">
  <div class="diamond">◆</div>
  <h2 class="big fill">Loved by clients across Limerick</h2>
- <div class="globe-wrap">
+ <div class="globe-wrap" id="globeWrap">
+ <svg id="leaderSvg" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;overflow:visible">
+  <line id="leaderLine" stroke="rgba(74,20,94,.45)" stroke-width="1"/>
+  <circle id="leaderDot" r="4" fill="#fff" stroke="rgba(74,20,94,.5)"/>
+ </svg>
  <div class="globe-box" id="globeBox"><canvas id="globeCanvas"></canvas></div>
  <div class="gcard">
   <div style="color:#b04a9e;font-size:26px">&ldquo;</div>
@@ -678,8 +682,8 @@ function init(){
  size=box.clientWidth;
  if(globe)globe.destroy();
  globe=createGlobe(canvas,{devicePixelRatio:Math.min(devicePixelRatio,2),width:size,height:size,phi,theta,
-  dark:1,diffuse:1.2,mapSamples:16000,mapBrightness:10,mapBaseBrightness:0.1,baseColor:[0.75,0.6,0.9],markerColor:[0.79,0.66,0.42],
-  glowColor:[0.85,0.75,0.95],markers:REV.map(r=>({location:[r[2],r[3]],size:0.05})),onRender:st=>{st.phi=phi;st.theta=theta}});
+  opacity:1,diffuse:0.4,mapSamples:16000,mapBrightness:1.2,baseColor:[1,1,1],markerColor:[0.79,0.66,0.42],
+  glowColor:[0.95,0.9,1],markers:REV.map(r=>({location:[r[2],r[3]],size:0.05})),onRender:st=>{st.phi=phi;st.theta=theta}});
 }
 init();addEventListener('resize',init);
 select(0,false);phi=targetPhi;
@@ -694,6 +698,18 @@ setInterval(()=>{if(Date.now()>holdUntil&&!dragging)select(active+1,false)},3800
   p.style.opacity=op;p.style.pointerEvents=op>0.4?'auto':'none';
   p.style.transform='translate('+(pt.x*size)+'px,'+(pt.y*size)+'px) translate(-50%,-50%) scale('+(0.65+0.35*Math.min(1,Math.max(0,(pt.depth+0.2)/0.7)))+')';
   p.style.zIndex=String(10+Math.round(pt.depth*10));
+  if(i===active){
+   const wrap=document.getElementById('globeWrap'),card=document.querySelector('.gcard');
+   const wr=wrap.getBoundingClientRect(),br=box.getBoundingClientRect(),cr=card.getBoundingClientRect();
+   const x0=br.left-wr.left+pt.x*size,y0=br.top-wr.top+pt.y*size;
+   const x1=cr.left-wr.left,y1=cr.top-wr.top+44;
+   const line=document.getElementById('leaderLine'),dot=document.getElementById('leaderDot');
+   const show=innerWidth>820&&pt.depth>0.15;
+   line.style.opacity=show?1:0;dot.style.opacity=show?1:0;
+   line.setAttribute('x1',x0);line.setAttribute('y1',y0);
+   line.setAttribute('x2',x1);line.setAttribute('y2',y1);
+   dot.setAttribute('cx',x1);dot.setAttribute('cy',y1);
+  }
  });
 })();
 </script>
