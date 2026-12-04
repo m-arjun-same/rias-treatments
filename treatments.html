@@ -2,8 +2,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Treatments — Ria's Beauty Corner, Limerick</title>
 <style>
-*{box-sizing:border-box}html{scroll-behavior:auto}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#24102b;background:radial-gradient(ellipse 80% 60% at 60% 20%, rgba(175,109,255,.50), transparent 65%),  radial-gradient(ellipse 70% 60% at 20% 80%, rgba(255,100,180,.45), transparent 65%),  radial-gradient(ellipse 60% 50% at 60% 65%, rgba(255,235,170,.43), transparent 62%),  radial-gradient(ellipse 65% 40% at 50% 60%, rgba(120,190,255,.48), transparent 68%),  linear-gradient(180deg,#f7eaff 0%,#fde2ea 100%);background-attachment:fixed;min-height:490vh}
+*{box-sizing:border-box}html{scroll-behavior:auto;overscroll-behavior:none}body{overscroll-behavior:none}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#24102b;background:radial-gradient(ellipse 80% 60% at 60% 20%, rgba(175,109,255,.50), transparent 65%),  radial-gradient(ellipse 70% 60% at 20% 80%, rgba(255,100,180,.45), transparent 65%),  radial-gradient(ellipse 60% 50% at 60% 65%, rgba(255,235,170,.43), transparent 62%),  radial-gradient(ellipse 65% 40% at 50% 60%, rgba(120,190,255,.48), transparent 68%),  linear-gradient(180deg,#f7eaff 0%,#fde2ea 100%);background-attachment:fixed;min-height:490svh}
 .cloud{position:fixed;background:#fff;border-radius:50%;filter:blur(3px);opacity:.9;pointer-events:none}
 .c1{width:280px;height:92px;left:-80px;top:170px}.c2{width:340px;height:112px;right:-110px;top:380px}.c3{width:230px;height:78px;left:26px;bottom:170px;opacity:.6}
 header{position:fixed;top:0;left:0;right:0;z-index:20;text-align:center;padding:22px 16px 0;pointer-events:none}
@@ -50,7 +50,7 @@ header .logo span{color:#9a6b1f}
 .chip.on{background:#3d1157;color:#f3d98b;border-color:#c9a86a}
 .toggle{border:1px solid #c9a86a;background:rgba(255,251,240,.92)}
 .toggle .on{background:#3d1157;color:#f3d98b}
-.panel{width:min(60vw,258px);height:min(56vh,470px);margin-left:calc(min(60vw,258px)/-2);margin-top:calc(min(56vh,470px)/-2);border-radius:18px;border:2px solid #c9a86a;box-shadow:0 34px 70px rgba(42,10,62,.42),inset 0 0 0 6px rgba(42,10,62,.35)}
+.panel{width:min(60vw,258px);height:min(56svh,470px);margin-left:calc(min(60vw,258px)/-2);margin-top:calc(min(56vh,470px)/-2);border-radius:18px;border:2px solid #c9a86a;box-shadow:0 34px 70px rgba(42,10,62,.42),inset 0 0 0 6px rgba(42,10,62,.35)}
 .panel::after{content:"◆";position:absolute;top:12px;right:16px;color:#f3d98b;z-index:3;font-size:14px}
 .panel img{mix-blend-mode:normal;opacity:1}
 .tint{background:linear-gradient(rgba(42,10,62,.42),transparent 38%,rgba(42,10,62,.72))!important}
@@ -65,7 +65,7 @@ header .logo span{color:#9a6b1f}
 #listView{background:linear-gradient(180deg,#f7eaff,#fde2ea)}
 .row{border:1px solid #c9a86a;background:rgba(255,251,240,.95)}
 .row .p{color:#7a4a12}
-@media(max-width:480px){.panel{width:64vw;height:52vh;margin-left:-32vw;margin-top:-26vh}}
+@media(max-width:480px){.panel{width:64vw;height:52svh;margin-left:-32vw;margin-top:-26vh}}
 @media(prefers-reduced-motion:reduce){body{min-height:100vh}}
 </style></head><body>
 <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
@@ -100,7 +100,7 @@ function build(ci){
   const d=document.createElement('i');dots.appendChild(d);
   return el;
  });
- document.body.style.minHeight=(items.length*65+100)+'vh';
+ /* stable scroll height locked in px below */
  [...chips.children].forEach((c,i)=>c.className=i===ci?'chip on':'chip');
  scrollTo(0,0);target=0;cur=0;
 }
@@ -113,13 +113,16 @@ document.getElementById('listView').innerHTML=DATA.map(cat=>
  '<h2 class="listcat">'+cat.cat+'</h2>'+cat.items.map(t=>
  '<div class="row"><span class="dot" style="background:'+cat.tint+'"></span><div><small>'+cat.cat+(t.dur?' · '+t.dur:'')+'</small><h3>'+t.name+'</h3></div><span class="p">'+t.price+'</span><a target="_blank" rel="noopener" href="'+waLink(t)+'">Book</a></div>').join('')
 ).join('');
+let STABLE_H=Math.round(innerHeight*4.9);
+document.body.style.minHeight=STABLE_H+'px';
+addEventListener('orientationchange',()=>setTimeout(()=>{STABLE_H=Math.round(innerHeight*4.9);document.body.style.minHeight=STABLE_H+'px';fromScroll()},350));
+function scrollMax(){return Math.max(1,STABLE_H-innerHeight)}
 function fromScroll(){
- const max=document.documentElement.scrollHeight-innerHeight;
- target=max>0?(scrollY/max)*(items.length-1):0;
+ target=(Math.max(0,Math.min(scrollY,scrollMax()))/scrollMax())*(items.length-1);
 }
 addEventListener('scroll',fromScroll,{passive:true});
 function go(i){
- const max=document.documentElement.scrollHeight-innerHeight;
+ const max=scrollMax();
  const idx=Math.max(0,Math.min(items.length-1,i));
  scrollTo({top:(idx/(items.length-1))*max,behavior:'smooth'});
 }
