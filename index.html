@@ -89,8 +89,28 @@ footer .fine{border-top:1px solid rgba(255,255,255,.35);padding-top:24px;font-si
  .hero-in{padding-bottom:96px}
  section{padding-top:84px;padding-bottom:84px}
 }
+
+.slats{position:absolute;inset:0;z-index:4;display:flex;pointer-events:none}
+.slats i{flex:1;background:linear-gradient(#e9e4d2,#c9a86a);transform:scaleY(0);transform-origin:top}
+.fill .ch{opacity:.14;transition:opacity .12s linear}
+.fill .ch.on{opacity:1}
+.pin-wrap{height:230vh;position:relative}
+.pin{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.drift{will-change:transform}
+.carousel-nav{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
+.carousel-nav button{width:50px;height:50px;border-radius:50%;border:1px solid #a98f4f;background:transparent;color:#7a5c1e;font-size:19px;cursor:pointer}
+.carousel-nav button:hover{background:#a98f4f;color:#fff}
+.gift{background:linear-gradient(150deg,#5b1a6e,#7b2d8b);color:#fff;border-radius:64px;margin:0 clamp(14px,4vw,54px);text-align:center}
+.gift h2{font-size:clamp(36px,6vw,80px);text-transform:uppercase;line-height:1.05;margin:14px 0 20px}
+.gift p{max-width:480px;margin:0 auto 32px;line-height:1.65;color:#ecdff2}
+.loc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;max-width:1100px;margin:50px auto 0;text-align:left}
+.loc{background:#fff;border:1px solid #e5d9c8;border-radius:22px;padding:32px}
+.loc h3{font-size:25px;margin:0 0 12px;color:#7a5c1e}
+.loc p{line-height:1.65;color:#6b5570;margin:0 0 18px}
+.progress{position:fixed;top:0;left:0;height:3px;background:#c9a86a;z-index:60;width:0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero h1 span{opacity:1;transform:none}}
 </style></head><body>
+<div class="progress" id="progress"></div>
 <header id="header">
  <a class="logo" href="index.html"><span class="mark">R</span><span class="word">Ria's</span><br><span class="small">Beauty Corner</span></a>
  <nav><a href="#about">About</a><a href="treatments.html">Treatments</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a></nav>
@@ -99,7 +119,8 @@ footer .fine{border-top:1px solid rgba(255,255,255,.35);padding-top:24px;font-si
 
 <div class="hero">
  <img class="bg" src="assets/portrait.webp" alt="Beauty portrait at Ria's Beauty Corner">
- <div class="hero-in">
+ <div class="slats" id="slats"></div>
+ <div class="hero-in" id="heroIn">
   <h1><span>You deserve</span><span>to shine</span></h1>
   <a class="pill" href="https://wa.me/353899811760?text=Hi%20Ria%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">Book Your Experience</a>
  </div>
@@ -108,37 +129,38 @@ footer .fine{border-top:1px solid rgba(255,255,255,.35);padding-top:24px;font-si
 <div class="intro" id="about">
  <div class="kicker">Limerick's Aesthetic Clinic</div><div class="diamond">◆</div>
  <img class="arch reveal" src="assets/interior.webp" alt="Inside Ria's Beauty Corner">
- <h2 class="big reveal">Beauty is a way of life.</h2>
+ <h2 class="big fill">Beauty is a way of life.</h2>
  <p class="lead reveal">Led by Reeta Naz, a BSc-qualified nurse with 12+ years of clinical experience and advanced aesthetic training in Ireland, London and Turkey. Personalised care, natural-looking results.</p>
  <a class="pill solid" href="treatments.html">Discover Treatments</a>
 </div>
 
 <section class="services">
  <div class="diamond">◆</div>
- <h2 class="reveal">A sensory experience, thoughtfully composed</h2>
+ <h2 class="fill">A sensory experience, thoughtfully composed</h2>
  <div class="sub">From fingertips to a sense of calm. 50+ treatments, prices shown.</div>
  <div class="cards" id="cards"></div>
- <p style="margin-top:26px"><a class="pill" href="treatments.html">Explore All Treatments</a></p>
+ <div class="carousel-nav"><button id="carPrev" aria-label="Previous categories">←</button><button id="carNext" aria-label="Next categories">→</button></div>
+ <p style="margin-top:18px"><a class="pill" href="treatments.html">Explore All Treatments</a></p>
 </section>
 
-<section class="detail">
- <div class="watermark">R</div>
+<div class="pin-wrap" id="detailWrap"><section class="detail pin">
+ <div class="watermark drift" data-rate="50">R</div>
  <div class="diamond">◆</div>
- <h2 class="big reveal">Every detail, a pleasure.</h2>
+ <h2 class="big fill">Every detail, a pleasure.</h2>
  <p class="lead reveal">Aesthetics, skin, nails, hair, brows and lashes — under one roof on Upper William Street.</p>
  <div class="detail-grid">
-  <img class="reveal" src="assets/interior.webp" alt="Clinic interior" style="object-position:left">
-  <img class="arch2 reveal" src="assets/portrait.webp" alt="Beauty portrait">
-  <img class="reveal" src="assets/interior.webp" alt="Clinic interior" style="object-position:right">
+  <img class="reveal drift" data-rate="70" src="assets/interior.webp" alt="Clinic interior" style="object-position:left">
+  <img class="arch2 reveal drift" data-rate="-140" src="assets/portrait.webp" alt="Beauty portrait">
+  <img class="reveal drift" data-rate="-90" src="assets/interior.webp" alt="Clinic interior" style="object-position:right">
  </div>
-</section>
+</section></div>
 
 <section>
  <div class="split">
   <img class="reveal" src="assets/interior.webp" alt="Calm clinic space">
   <div>
    <div class="diamond">◆</div>
-   <h2 class="reveal">Experience your Ria escape</h2>
+   <h2 class="fill">Experience your Ria escape</h2>
    <p class="reveal">Model Days run 10–12 December with special prices and limited slots. Book on WhatsApp and Ria will personally get back to you.</p>
    <a class="pill solid" href="https://wa.me/353899811760?text=Hi%20Ria%2C%20I%20would%20like%20a%20Model%20Days%20slot." target="_blank" rel="noopener">Visit Us Today</a>
   </div>
@@ -146,15 +168,33 @@ footer .fine{border-top:1px solid rgba(255,255,255,.35);padding-top:24px;font-si
 </section>
 
 <section class="glow">
- <h2 class="reveal">Glow with us</h2>
+ <h2 class="fill">Glow with us</h2>
  <div class="marquee" id="marquee"></div>
  <div class="handle"><span>@riasbeautycornerltd</span><a class="pill" href="https://www.instagram.com/riasbeautycornerltd" target="_blank" rel="noopener">Visit Us Today</a></div>
 </section>
 
-<section class="reviews" id="reviews">
+<div class="pin-wrap" id="reviewWrap"><section class="reviews pin" id="reviews">
  <div class="diamond">◆</div>
- <h2 class="big reveal">Loved by clients across Limerick</h2>
+ <h2 class="big fill">Loved by clients across Limerick</h2>
  <div class="review-grid" id="reviewGrid"></div>
+</section></div>
+
+
+<section class="gift">
+ <div class="diamond">◆</div>
+ <h2 class="fill">Gift a moment of calm</h2>
+ <p>Surprise someone with a treatment at Ria's Beauty Corner. Message on WhatsApp and choose any treatment from the menu.</p>
+ <a class="pill" href="https://wa.me/353899811760?text=Hi%20Ria%2C%20I%20would%20like%20to%20gift%20a%20treatment." target="_blank" rel="noopener">Gift a Treatment</a>
+</section>
+
+<section style="text-align:center">
+ <div class="diamond">◆</div>
+ <h2 class="big fill">Visit the clinic</h2>
+ <div class="loc-grid">
+  <div class="loc reveal"><h3>Find Us</h3><p>1 Upper William Street<br>Limerick City, V94 DX3E<br>Ireland</p><a class="pill" href="https://www.google.com/maps/search/?api=1&query=Ria%27s+Beauty+Corner+1+Upper+William+Street+Limerick" target="_blank" rel="noopener">Get Directions</a></div>
+  <div class="loc reveal"><h3>Book</h3><p>WhatsApp or call<br>+353 89 981 1760<br>Model Days 10–12 December, limited slots.</p><a class="pill solid" href="https://wa.me/353899811760" target="_blank" rel="noopener">Book on WhatsApp</a></div>
+  <div class="loc reveal"><h3>Follow</h3><p>Instagram @riasbeautycornerltd<br>Facebook Ria Corner<br>Riabeautycorner@gmail.com</p><a class="pill" href="https://www.instagram.com/riasbeautycornerltd" target="_blank" rel="noopener">Instagram</a></div>
+ </div>
 </section>
 
 <div class="contact" id="visit">
@@ -203,4 +243,54 @@ const header=document.getElementById('header');
 addEventListener('scroll',()=>header.classList.toggle('solid',scrollY>innerHeight*0.72),{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// --- motion: slats, char fill, pinned drift, carousel, progress ---
+const slats=document.getElementById('slats');
+for(let i=0;i<12;i++)slats.appendChild(document.createElement('i'));
+document.querySelectorAll('.fill').forEach(el=>{
+ const text=el.textContent;el.textContent='';
+ [...text].forEach(c=>{const sp=document.createElement('span');sp.className='ch';sp.textContent=c;el.appendChild(sp)});
+});
+const heroIn=document.getElementById('heroIn'),progress=document.getElementById('progress');
+function clamp01(v){return Math.max(0,Math.min(1,v))}
+function onScroll(){
+ const y=scrollY,vh=innerHeight;
+ header.classList.toggle('solid',y>vh*0.72);
+ const doc=document.documentElement.scrollHeight-vh;
+ progress.style.width=(doc>0?(y/doc)*100:0)+'%';
+ const hp=clamp01(y/(vh*0.85));
+ [...slats.children].forEach((sl,i)=>{
+  const local=clamp01(hp*1.5-i*0.045);
+  sl.style.transform='scaleY('+local+')';
+ });
+ heroIn.style.transform='translateY('+(-hp*70)+'px)';
+ heroIn.style.opacity=String(1-hp*0.9);
+ document.querySelectorAll('.fill').forEach(el=>{
+  const r=el.getBoundingClientRect();
+  const p=clamp01((vh*0.92-r.top)/(vh*0.55));
+  const chars=el.querySelectorAll('.ch');
+  chars.forEach((c,i)=>c.classList.toggle('on',i/chars.length<=p));
+ });
+ [['detailWrap'],['reviewWrap']].forEach(([id])=>{
+  const wrap=document.getElementById(id);if(!wrap)return;
+  const r=wrap.getBoundingClientRect();
+  const p=clamp01(-r.top/(wrap.offsetHeight-vh));
+  wrap.querySelectorAll('.drift,.review').forEach((el,i)=>{
+   const rate=el.dataset.rate?Number(el.dataset.rate):(i%2?-70:70);
+   el.style.transform='translateY('+((p-0.5)*rate)+'px)';
+  });
+ });
+}
+addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});
+onScroll();
+const cardsEl=document.getElementById('cards');
+function carStep(dir){
+ const w=cardsEl.querySelector('.card').offsetWidth+22;
+ if(dir>0&&cardsEl.scrollLeft+cardsEl.clientWidth>=cardsEl.scrollWidth-10)cardsEl.scrollTo({left:0,behavior:'smooth'});
+ else cardsEl.scrollBy({left:dir*w,behavior:'smooth'});
+}
+document.getElementById('carNext').onclick=()=>carStep(1);
+document.getElementById('carPrev').onclick=()=>carStep(-1);
+let carTimer=setInterval(()=>carStep(1),4200);
+cardsEl.addEventListener('pointerdown',()=>{clearInterval(carTimer);carTimer=setInterval(()=>carStep(1),7000)},{passive:true});
+
 </script></body></html>
