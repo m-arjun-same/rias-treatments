@@ -252,6 +252,20 @@ header.solid .brand,header.solid nav a{color:#4a145e}
 .review .ricons span{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;color:#fff;font-size:17px;background:rgba(255,255,255,.06)}
 .review .rpuzzle{position:absolute;right:18px;bottom:14px;font-size:64px;line-height:1;color:#d97706;transform:rotate(-18deg)}
 .review{overflow:visible}
+
+.globe-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;max-width:1180px;margin:40px auto 0;text-align:left}
+.globe-box{position:relative;width:min(480px,88vw);aspect-ratio:1;margin:auto;touch-action:pan-y;cursor:grab}
+.globe-box canvas{width:100%;height:100%;display:block}
+.gpin{position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;border:2px solid #fff;background:#4a145e;color:#fff;font-family:Georgia,serif;font-size:18px;display:grid;place-items:center;box-shadow:0 6px 18px rgba(74,20,94,.35);cursor:pointer;padding:0}
+.gpin.on{background:#c9a86a;color:#2a0a3e;outline:3px solid rgba(201,168,106,.5)}
+.gcard{background:rgba(255,255,255,.88);border:1px solid rgba(74,20,94,.14);border-radius:22px;padding:34px;box-shadow:0 24px 60px rgba(74,20,94,.14)}
+.gcard .gq{font-size:19px;line-height:1.65;color:#2a0a3e;margin:14px 0 24px;min-height:150px}
+.gcard .gname{font-weight:700;color:#3d1157}
+.gcard .gmeta{color:#6b3a7a;font-size:14px}
+.gnav{display:flex;align-items:center;gap:14px;margin-top:22px}
+.gnav button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(74,20,94,.3);background:#fff;color:#4a145e;font-size:18px;cursor:pointer}
+.gcount{color:#6b3a7a;font-size:14px}
+@media(max-width:820px){.globe-wrap{grid-template-columns:1fr;gap:26px}.gcard .gq{min-height:0}}
 </style></head><body>
 <div class="progress" id="progress"></div>
 <header id="header">
@@ -322,7 +336,16 @@ header.solid .brand,header.solid nav a{color:#4a145e}
 <div class="pin-wrap" id="reviewWrap"><section class="reviews pin" id="reviews">
  <div class="diamond">◆</div>
  <h2 class="big fill">Loved by clients across Limerick</h2>
- <div class="review-grid" id="reviewGrid"></div>
+ <div class="globe-wrap">
+ <div class="globe-box" id="globeBox"><canvas id="globeCanvas"></canvas></div>
+ <div class="gcard">
+  <div style="color:#b04a9e;font-size:26px">&ldquo;</div>
+  <p class="gq" id="gQuote"></p>
+  <div class="gname" id="gName"></div>
+  <div class="gmeta">Ria's Beauty Corner client &middot; Limerick, IE</div>
+  <div class="gnav"><button id="gPrev" aria-label="Previous review">&larr;</button><span class="gcount" id="gCount"></span><button id="gNext" aria-label="Next review">&rarr;</button></div>
+ </div>
+</div>
 </section></div>
 
 
@@ -389,7 +412,6 @@ const REVIEWS=[
  ['Greek Eros','I recently visited for an acne treatment and saw immediate improvements in my skin. The staff were very skilled and made me feel completely at ease.']
 ];
 const RIMG=['assets/facial.webp','assets/lashes.webp','assets/hair.webp','assets/clinic.webp'];
-document.getElementById('reviewGrid').innerHTML=REVIEWS.map((r,i)=>'<article class="review reveal"><span class="rheartbadge">\u2665</span><div class="rglass"><div class="rfoot"><span class="ravatar">'+r[0][0]+'</span><div><h3>'+r[0]+'</h3><div class="rrole">Ria\'s Beauty Corner client</div></div></div><p>'+r[1].split(' ').map((w,j)=>'<span class="w" style="transition-delay:'+(j*45)+'ms">'+w+'</span>').join(' ')+'</p><div><span class="rstars">\u2665\u2665\u2665\u2665\u2665</span></div><div class="ricons"><span>\u2661</span><span>\u27a4</span><span>\u2691</span></div><span class="rpuzzle">\u2726</span></div></article>').join('');
 const header=document.getElementById('header');
 addEventListener('scroll',()=>header.classList.toggle('solid',scrollY>innerHeight*0.72),{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14});
@@ -614,4 +636,65 @@ addEventListener('resize',domPaint);domPaint();
   renderer.render(scene,camera);
  })(0);
 })();
-</script></body></html>
+</script>
+<script type="module">
+import createGlobe from './assets/cobe.mjs';
+const REV=[
+ ['Umair Ansari','I recently had a PRP and microneedling treatment done here and had a really good experience. The staff were professional, friendly, and took the time to explain the whole process before starting.',52.66,-8.62],
+ ['Dawar Nisa','I got lip blush and eyelash extensions, and I am very happy with the results. The lip blush looks very natural and gave my lips a beautiful color.',53.35,-6.26],
+ ['Jheimyson Alves','RIA is the best in Limerick City. She does amazing work and provides outstanding customer service. I had my highlights done with her, and I absolutely loved them.',51.90,-8.47],
+ ['Greek Eros','I recently visited for an acne treatment and saw immediate improvements in my skin. The staff were very skilled and made me feel completely at ease.',53.27,-9.05]
+];
+const box=document.getElementById('globeBox'),canvas=document.getElementById('globeCanvas');
+const pins=REV.map((r,i)=>{const b=document.createElement('button');b.className='gpin';b.textContent=r[0][0];
+ b.setAttribute('aria-label','Show review from '+r[0]);b.onclick=()=>select(i,true);box.appendChild(b);return b});
+let active=0,phi=0,targetPhi=0,theta=0.3,dragging=false,lastX=0,vel=0,holdUntil=0;
+const facing=lng=>3*Math.PI/2-lng*Math.PI/180;
+function nearest(from,angle){const t=Math.PI*2;return angle+t*Math.round((from-angle)/t)}
+function select(i,hold){
+ active=(i+REV.length)%REV.length;
+ document.getElementById('gQuote').textContent=REV[active][1];
+ document.getElementById('gName').textContent=REV[active][0];
+ document.getElementById('gCount').textContent=(active+1)+' / '+REV.length;
+ pins.forEach((p,j)=>p.classList.toggle('on',j===active));
+ targetPhi=nearest(phi,facing(REV[active][3]));
+ if(hold)holdUntil=Date.now()+7000;
+}
+document.getElementById('gPrev').onclick=()=>select(active-1,true);
+document.getElementById('gNext').onclick=()=>select(active+1,true);
+box.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;vel=0;box.setPointerCapture(e.pointerId)});
+box.addEventListener('pointermove',e=>{if(!dragging)return;const d=(e.clientX-lastX)/box.clientWidth*Math.PI;phi+=d;targetPhi=phi;vel=d;lastX=e.clientX});
+box.addEventListener('pointerup',()=>{dragging=false;holdUntil=Date.now()+2500});
+function project(lat,lng){
+ const la=lat*Math.PI/180,lo=lng*Math.PI/180-Math.PI,c=Math.cos(la);
+ const x=-c*Math.cos(lo),y=Math.sin(la),z=c*Math.sin(lo);
+ const cp=Math.cos(phi),sp=Math.sin(phi),ct=Math.cos(theta),st=Math.sin(theta),R=0.8*1.05;
+ const sx=(cp*x+sp*z)*R,sy=(sp*st*x+ct*y-cp*st*z)*R;
+ const depth=-sp*ct*x+st*y+cp*ct*z;
+ return{x:(sx+1)/2,y:(1-sy)/2,depth};
+}
+let globe=null,size=0;
+function init(){
+ size=box.clientWidth;
+ if(globe)globe.destroy();
+ globe=createGlobe(canvas,{devicePixelRatio:Math.min(devicePixelRatio,2),width:size,height:size,phi,theta,
+  dark:1,diffuse:1.2,mapSamples:16000,mapBrightness:10,mapBaseBrightness:0.1,baseColor:[0.75,0.6,0.9],markerColor:[0.79,0.66,0.42],
+  glowColor:[0.85,0.75,0.95],markers:REV.map(r=>({location:[r[2],r[3]],size:0.05})),onRender:st=>{st.phi=phi;st.theta=theta}});
+}
+init();addEventListener('resize',init);
+select(0,false);phi=targetPhi;
+setInterval(()=>{if(Date.now()>holdUntil&&!dragging)select(active+1,false)},3800);
+(function tick(){
+ requestAnimationFrame(tick);
+ if(!dragging){phi+=(targetPhi-phi)*0.045;if(Math.abs(vel)>0.0001){phi+=vel;targetPhi=phi;vel*=0.92}}
+ 
+ pins.forEach((p,i)=>{
+  const pt=project(REV[i][2],REV[i][3]);
+  const op=pt.depth>0?0.45+0.55*Math.min(1,pt.depth/0.3):Math.max(0,0.45*(1+pt.depth*3));
+  p.style.opacity=op;p.style.pointerEvents=op>0.4?'auto':'none';
+  p.style.transform='translate('+(pt.x*size)+'px,'+(pt.y*size)+'px) translate(-50%,-50%) scale('+(0.65+0.35*Math.min(1,Math.max(0,(pt.depth+0.2)/0.7)))+')';
+  p.style.zIndex=String(10+Math.round(pt.depth*10));
+ });
+})();
+</script>
+</body></html>
