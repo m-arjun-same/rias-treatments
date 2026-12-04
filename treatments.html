@@ -39,6 +39,33 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;text-align:center;padding:
 .row .p{margin-left:auto;font-weight:bold;color:#5b1a6e}
 .row a{background:#1faa59;color:#fff;font-weight:bold;font-size:12px;padding:11px 14px;border-radius:999px;text-decoration:none}
 @media(max-width:480px){.panel{width:56vw;height:58vh}.arrows{bottom:118px}}
+
+/* Royal look — taste + impeccable pass */
+body{color:#2a0a3e}
+.cloud{display:none}
+header .logo{color:#3d1157;font-size:clamp(24px,5.8vw,36px)}
+header .logo span{color:#9a6b1f}
+.sub{color:#7a4a8f}
+.chip{border:1px solid #c9a86a;background:rgba(255,251,240,.92);color:#3d1157}
+.chip.on{background:#3d1157;color:#f3d98b;border-color:#c9a86a}
+.toggle{border:1px solid #c9a86a;background:rgba(255,251,240,.92)}
+.toggle .on{background:#3d1157;color:#f3d98b}
+.panel{width:min(60vw,258px);height:min(56vh,470px);margin-left:calc(min(60vw,258px)/-2);margin-top:calc(min(56vh,470px)/-2);border-radius:18px;border:2px solid #c9a86a;box-shadow:0 34px 70px rgba(42,10,62,.42),inset 0 0 0 6px rgba(42,10,62,.35)}
+.panel::after{content:"◆";position:absolute;top:12px;right:16px;color:#f3d98b;z-index:3;font-size:14px}
+.panel img{mix-blend-mode:normal;opacity:1}
+.tint{background:linear-gradient(rgba(42,10,62,.42),transparent 38%,rgba(42,10,62,.72))!important}
+.name{font-size:clamp(26px,6.4vw,36px);color:#fff8ee}
+.cat{color:#f3d98b}
+.price{color:#f3d98b;font-family:Georgia,serif;font-size:24px}
+.book{background:#c9a86a;color:#2a0a3e}
+.arrows button{border:1px solid #c9a86a;background:#3d1157;color:#f3d98b}
+#catLabel{color:#3d1157}
+.hint{color:#6b3a7a}
+.dots i{background:#cbb3dd}.dots i.on{background:#9a6b1f}
+#listView{background:linear-gradient(180deg,#f7eaff,#fde2ea)}
+.row{border:1px solid #c9a86a;background:rgba(255,251,240,.95)}
+.row .p{color:#7a4a12}
+@media(max-width:480px){.panel{width:64vw;height:52vh;margin-left:-32vw;margin-top:-26vh}}
 @media(prefers-reduced-motion:reduce){body{min-height:100vh}}
 </style></head><body>
 <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
@@ -63,7 +90,8 @@ function build(ci){
  stage.innerHTML='';dots.innerHTML='';
  panels=items.map((t,i)=>{
   const el=document.createElement('article');el.className='panel';
-  el.innerHTML='<img src="assets/portrait.webp" alt="" style="object-position:'+pos[i%pos.length]+'"><div class="tint" style="background:'+cat.tint+'"></div>'
+  const CATIMG={'Featured':'makeup','Aesthetics & PRP':'lip','Skin & Massage':'facial','Nails Care':'nails','Hair & Styling':'hair','Brows, Lashes & Waxing':'lashes'};
+  el.innerHTML='<img src="assets/'+(CATIMG[cat.cat]||'makeup')+'.webp" alt="" style="object-position:'+pos[i%pos.length]+'"><div class="tint" style="background:'+cat.tint+'"></div>'
    +'<div class="txt"><div class="cat">'+cat.cat+'</div><div class="name">'+t.name+'</div>'
    +(t.dur?'<div class="dur">'+t.dur+'</div>':'')+'</div>'
    +'<div class="price">'+t.price+'</div>'

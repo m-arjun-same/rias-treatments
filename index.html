@@ -142,7 +142,7 @@ footer .fine{border-top:1px solid rgba(255,255,255,.35);padding-top:24px;font-si
 .glass-links a:hover{text-decoration:underline}
 .glass-badges{display:flex;justify-content:space-between;gap:12px;margin:clamp(50px,8vw,110px) 0 6px;flex-wrap:wrap}
 .glass-badges span{background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:7px 13px;font-size:11px}
-.wordmark{font-family:Arial,Helvetica,sans-serif;font-weight:800;letter-spacing:-.045em;line-height:.92;font-size:clamp(96px,21vw,300px);text-align:center;margin:0;color:transparent;background-image:linear-gradient(165deg,rgba(255,255,255,.95),rgba(233,184,245,.55) 38%,rgba(201,168,106,.65) 72%,rgba(255,255,255,.9)),url(assets/interior.webp);background-size:cover;background-position:center;-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:1px rgba(255,255,255,.75);filter:drop-shadow(0 14px 22px rgba(91,26,110,.28)) drop-shadow(0 -2px 1px rgba(255,255,255,.9));user-select:none}
+.wordmark{font-family:Arial,Helvetica,sans-serif;font-weight:800;letter-spacing:-.045em;line-height:.92;font-size:clamp(96px,21vw,300px);text-align:center;margin:0;color:transparent;background-image:linear-gradient(165deg,rgba(255,255,255,.95),rgba(233,184,245,.55) 38%,rgba(201,168,106,.65) 72%,rgba(255,255,255,.9)),url(assets/clinic.webp);background-size:cover;background-position:center;-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:1px rgba(255,255,255,.75);filter:drop-shadow(0 14px 22px rgba(91,26,110,.28)) drop-shadow(0 -2px 1px rgba(255,255,255,.9));user-select:none}
 .lens{position:absolute;width:92px;height:92px;border-radius:50%;border:1.5px solid rgba(255,255,255,.95);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.5),rgba(255,255,255,.08) 62%);backdrop-filter:brightness(1.14) saturate(1.15);pointer-events:none;transform:translate(-50%,-50%);opacity:0;transition:opacity .25s;z-index:5}
 .ripple{position:absolute;border:1.5px solid rgba(255,255,255,.85);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);animation:rip 1.1s ease-out forwards;z-index:4}
 @keyframes rip{from{width:20px;height:20px;opacity:.9}to{width:560px;height:560px;opacity:0}}
@@ -172,7 +172,7 @@ footer .fine{border-top:1px solid rgba(255,255,255,.35);padding-top:24px;font-si
 .intro{padding:70px clamp(14px,4vw,54px) 90px;text-align:left;border-radius:0;margin-top:0}
 .rr-wrap{perspective:1400px}
 .rr-panel{opacity:.25;transform:translateY(70px) scale(.965);transition:opacity 1s cubic-bezier(.22,1,.36,1);position:relative;overflow:hidden;border-radius:28px;min-height:min(82vh,760px);display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:20px;padding:clamp(34px,6vw,84px);color:#f7ead9;background:linear-gradient(115deg,#241612,#4a2c22 55%,#2b1a15);box-shadow:0 34px 80px rgba(36,16,43,.28);transform-style:preserve-3d;will-change:transform}
-.rr-panel::before{content:"";position:absolute;inset:-40px;background:url(assets/portrait.webp) center/cover;filter:blur(46px) brightness(.55) sepia(.5);opacity:.55}
+.rr-panel::before{content:"";position:absolute;inset:-40px;background:url(assets/facial.webp) center/cover;filter:blur(46px) brightness(.55) sepia(.5);opacity:.55}
 .rr-copy{position:relative;z-index:2}
 .rr-copy .small{color:#e8cfae;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 22px}
 .rr-title{font-family:Arial,sans-serif;font-weight:500;letter-spacing:-.03em;text-transform:none;color:#fff8ee;font-size:clamp(42px,5.6vw,76px);line-height:1.04;margin:0 0 26px;max-width:520px}
@@ -225,7 +225,7 @@ header.solid .brand,header.solid nav a{color:#4a145e}
 </header>
 
 <div class="hero">
- <img class="bg" src="assets/portrait.webp" alt="Beauty portrait at Ria's Beauty Corner">
+ <img class="bg" src="assets/makeup.webp" alt="Beauty portrait at Ria's Beauty Corner">
  <div class="slats" id="slats"></div>
  <div class="hero-in" id="heroIn">
   <h1><span>You deserve</span><span>to shine</span></h1>
@@ -241,9 +241,9 @@ header.solid .brand,header.solid nav a{color:#4a145e}
   <a class="rr-btn" href="treatments.html">Find your treatment</a>
  </div>
  <div class="rr-strips">
-  <div class="rr-strip"><img src="assets/portrait.webp" alt="" style="object-position:36% 20%"></div>
-  <div class="rr-strip"><img src="assets/portrait.webp" alt="" style="object-position:58% 18%"></div>
-  <div class="rr-strip"><img src="assets/interior.webp" alt="" style="object-position:64% 30%"></div>
+  <div class="rr-strip"><img src="assets/lip.webp" alt="Lip filler treatment"></div>
+  <div class="rr-strip"><img src="assets/facial.webp" alt="Facial treatment"></div>
+  <div class="rr-strip"><img src="assets/clinic.webp" alt="Clinic interior"></div>
  </div>
 </div></div></section>
 
@@ -260,12 +260,12 @@ header.solid .brand,header.solid nav a{color:#4a145e}
  <div class="diamond">◆</div>
  <h2 class="big">Every detail, a pleasure.</h2>
  <p class="lead">Aesthetics, skin, nails, hair, brows and lashes — under one roof on Upper William Street. Keep scrolling, cards stand up one by one.</p>
- <div class="domino-row" id="dominoRow"><div class="domino-cell"><a class="domino-card" href="treatments.html"><img src="assets/portrait.webp" alt="Aesthetics" style="object-position:42% 20%"><span>Aesthetics</span></a><i class="domino-shadow"></i></div><div class="domino-cell"><a class="domino-card" href="treatments.html"><img src="assets/interior.webp" alt="Skin & Glow" style="object-position:30% 30%"><span>Skin & Glow</span></a><i class="domino-shadow"></i></div><div class="domino-cell"><a class="domino-card" href="treatments.html"><img src="assets/portrait.webp" alt="Brows & Lashes" style="object-position:60% 18%"><span>Brows & Lashes</span></a><i class="domino-shadow"></i></div><div class="domino-cell"><a class="domino-card" href="treatments.html"><img src="assets/interior.webp" alt="Hair" style="object-position:68% 28%"><span>Hair</span></a><i class="domino-shadow"></i></div><div class="domino-cell"><a class="domino-card" href="treatments.html"><img src="assets/portrait.webp" alt="Nails & Calm" style="object-position:50% 26%"><span>Nails & Calm</span></a><i class="domino-shadow"></i></div></div>
+ <div class="domino-row" id="dominoRow"><div class="domino-cell"><a class="domino-card" href="treatments.html"><img src="assets/lip.webp" alt="Aesthetics" style="object-position:42% 20%"><span>Aesthetics</span></a><i class="domino-shadow"></i></div><div class="domino-cell"><a class="domino-card" href="treatments.html"><img src="assets/facial.webp" alt="Skin & Glow" style="object-position:30% 30%"><span>Skin & Glow</span></a><i class="domino-shadow"></i></div><div class="domino-cell"><a class="domino-card" href="treatments.html"><img src="assets/lashes.webp" alt="Brows & Lashes" style="object-position:60% 18%"><span>Brows & Lashes</span></a><i class="domino-shadow"></i></div><div class="domino-cell"><a class="domino-card" href="treatments.html"><img src="assets/hair.webp" alt="Hair" style="object-position:68% 28%"><span>Hair</span></a><i class="domino-shadow"></i></div><div class="domino-cell"><a class="domino-card" href="treatments.html"><img src="assets/nails.webp" alt="Nails & Calm" style="object-position:50% 26%"><span>Nails & Calm</span></a><i class="domino-shadow"></i></div></div>
 </section></div>
 
 <section>
  <div class="split">
-  <img class="reveal" src="assets/interior.webp" alt="Calm clinic space">
+  <img class="reveal" src="assets/clinic.webp" alt="Calm clinic space">
   <div>
    <div class="diamond">◆</div>
    <h2 class="fill">Experience your Ria escape</h2>
@@ -308,7 +308,7 @@ header.solid .brand,header.solid nav a{color:#4a145e}
 </section>
 
 <div class="contact" id="visit">
- <img class="bg" src="assets/portrait.webp" alt="">
+ <img class="bg" src="assets/makeup.webp" alt="">
  <div class="contact-in">
   <div>
    <h2>Get in touch with us</h2>
@@ -324,7 +324,7 @@ header.solid .brand,header.solid nav a{color:#4a145e}
 </div>
 
 <footer class="glass-footer" id="glassFooter">
- <img class="bgimg" src="assets/interior.webp" alt="">
+ <img class="bgimg" src="assets/clinic.webp" alt="">
  <div class="glass-panel" id="glassPanel">
   <div class="lens" id="lens"></div>
   <div class="glass-top">
@@ -348,15 +348,15 @@ header.solid .brand,header.solid nav a{color:#4a145e}
 
 <script>
 const CATS=[
- ['Featured','from €25','linear-gradient(rgba(140,60,150,.28),rgba(90,40,110,.72))','50% 22%'],
- ['Aesthetics & PRP','from €150','linear-gradient(rgba(123,45,139,.28),rgba(74,18,89,.74))','42% 20%'],
- ['Skin & Massage','from €35','linear-gradient(rgba(201,168,106,.24),rgba(150,110,40,.7))','62% 24%'],
- ['Nails Care','from €20','linear-gradient(rgba(210,110,140,.24),rgba(155,60,100,.72))','34% 22%'],
- ['Hair & Styling','from €25','linear-gradient(rgba(90,90,190,.26),rgba(45,45,135,.72))','58% 20%'],
- ['Brows, Lashes & Waxing','from €10','linear-gradient(rgba(214,120,180,.24),rgba(160,60,130,.72))','48% 18%']
+ ['Featured','assets/makeup.webp','from €25','linear-gradient(rgba(140,60,150,.28),rgba(90,40,110,.72))','50% 22%'],
+ ['Aesthetics & PRP','assets/lip.webp','from €150','linear-gradient(rgba(123,45,139,.28),rgba(74,18,89,.74))','42% 20%'],
+ ['Skin & Massage','assets/facial.webp','from €35','linear-gradient(rgba(201,168,106,.24),rgba(150,110,40,.7))','62% 24%'],
+ ['Nails Care','assets/nails.webp','from €20','linear-gradient(rgba(210,110,140,.24),rgba(155,60,100,.72))','34% 22%'],
+ ['Hair & Styling','assets/hair.webp','from €25','linear-gradient(rgba(90,90,190,.26),rgba(45,45,135,.72))','58% 20%'],
+ ['Brows, Lashes & Waxing','assets/lashes.webp','from €10','linear-gradient(rgba(214,120,180,.24),rgba(160,60,130,.72))','48% 18%']
 ];
 document.getElementById('cards').innerHTML=CATS.map(c=>
- '<a class="card" href="treatments.html"><img src="assets/portrait.webp" alt="" style="object-position:'+c[3]+'"><span class="tint" style="background:'+c[2]+'"></span><h3>'+c[0]+'</h3><span class="from">'+c[1]+'</span></a>').join('');
+ '<a class="card" href="treatments.html"><img src="'+c[1]+'" alt="'+c[0]+'"><span class="tint" style="background:'+c[3]+'"></span><h3>'+c[0]+'</h3><span class="from">'+c[2]+'</span></a>').join('');
 const REVIEWS=[
  ['Umair Ansari','I recently had a PRP and microneedling treatment done here and had a really good experience. The staff were professional, friendly, and took the time to explain the whole process before starting.'],
  ['Dawar Nisa','I got lip blush and eyelash extensions, and I am very happy with the results. The lip blush looks very natural and gave my lips a beautiful color.'],
@@ -434,12 +434,12 @@ panel.addEventListener('pointerdown',e=>{
 });
 
 const TILT=[
- ['Lip Filler','from €150','assets/portrait.webp','50% 22%'],
- ['Skin Glow & Facials','from €55','assets/interior.webp','30% 30%'],
- ['Brows & Lashes','from €10','assets/portrait.webp','38% 20%'],
- ['Hair & Styling','from €25','assets/interior.webp','68% 28%'],
- ['Nails Care','from €20','assets/portrait.webp','62% 26%'],
- ['Massage & Calm','from €35','assets/interior.webp','48% 34%']
+ ['Lip Filler','from €150','assets/lip.webp','50% 22%'],
+ ['Skin Glow & Facials','from €55','assets/facial.webp','30% 30%'],
+ ['Brows & Lashes','from €10','assets/lashes.webp','38% 20%'],
+ ['Hair & Styling','from €25','assets/hair.webp','68% 28%'],
+ ['Nails Care','from €20','assets/nails.webp','62% 26%'],
+ ['Massage & Calm','from €35','assets/massage.webp','48% 34%']
 ];
 const tiltStage=document.getElementById('tiltStage');
 const tiltCards=TILT.map(t=>{
