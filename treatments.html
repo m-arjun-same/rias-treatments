@@ -1,0 +1,127 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Treatments — Ria's Beauty Corner, Limerick</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:auto}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#24102b;background:linear-gradient(#eef3f7 0 62%,#dfe8ee 62%);min-height:490vh}
+.cloud{position:fixed;background:#fff;border-radius:50%;filter:blur(3px);opacity:.9;pointer-events:none}
+.c1{width:280px;height:92px;left:-80px;top:170px}.c2{width:340px;height:112px;right:-110px;top:380px}.c3{width:230px;height:78px;left:26px;bottom:170px;opacity:.6}
+header{position:fixed;top:0;left:0;right:0;z-index:20;text-align:center;padding:22px 16px 0;pointer-events:none}
+.logo{font-family:Georgia,serif;font-size:clamp(20px,5.4vw,30px);letter-spacing:.12em;text-transform:uppercase}
+.logo span{color:#7b2d8b}
+.sub{font-size:10px;letter-spacing:.3em;color:#8a7a5c;text-transform:uppercase;margin-top:5px}
+.chips{position:fixed;top:92px;left:0;right:0;z-index:21;display:flex;gap:8px;overflow-x:auto;padding:4px 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none;border:1px solid #b9a8c9;background:#fff;color:#24102b;border-radius:999px;padding:11px 15px;font-size:12px;font-weight:bold;cursor:pointer;min-height:44px}.chip.on{background:#5b1a6e;color:#fff;border-color:#5b1a6e}.dur{font-size:12px;margin-top:10px;opacity:.92}.listcat{font-family:Georgia,serif;font-weight:normal;max-width:640px;margin:26px auto 12px;font-size:24px}.toggle{position:fixed;top:148px;right:14px;z-index:21;font-size:10px;letter-spacing:.14em;border:1px solid #b9a8c9;border-radius:999px;overflow:hidden;background:#fff}
+.toggle button{border:0;background:transparent;padding:9px 13px;font:inherit;cursor:pointer;min-height:44px}
+.toggle .on{background:#5b1a6e;color:#fff}
+.stage{position:fixed;inset:0;perspective:1000px;overflow:hidden}
+.panel{position:absolute;left:50%;top:50%;width:min(52vw,230px);height:min(62vh,520px);margin-left:calc(min(52vw,230px)/-2);margin-top:calc(min(62vh,520px)/-2);border-radius:8px;overflow:hidden;box-shadow:0 28px 56px rgba(70,50,100,.24);will-change:transform,opacity;color:#fff}
+.panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:luminosity;opacity:.82}
+.tint{position:absolute;inset:0}
+.txt{position:absolute;top:22px;left:20px;right:16px;z-index:2}
+.cat{font-size:10px;letter-spacing:.26em;text-transform:uppercase;opacity:.88}
+.name{font-family:Georgia,serif;font-size:clamp(24px,6vw,32px);line-height:1.12;margin-top:10px}
+.price{position:absolute;right:18px;bottom:78px;z-index:2;font-weight:bold;font-size:19px}
+.book{position:absolute;left:20px;bottom:20px;z-index:2;background:#fff;color:#5b1a6e;font-weight:bold;font-size:13px;padding:13px 16px;border-radius:999px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.bottom{position:fixed;left:0;right:0;bottom:24px;z-index:20;text-align:center;pointer-events:none;padding:0 16px}
+#catLabel{font-family:Georgia,serif;font-size:clamp(19px,5vw,27px);letter-spacing:.16em;text-transform:uppercase}
+.hint{font-size:11px;color:#6b7a88;margin-top:6px}
+.dots{display:flex;gap:7px;justify-content:center;margin-top:12px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#c3b3d1;display:block}
+.dots i.on{background:#5b1a6e;transform:scale(1.35)}
+.arrows{position:fixed;left:14px;bottom:96px;z-index:21;display:flex;gap:8px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid #b9a8c9;background:#fff;font-size:18px;cursor:pointer}
+#listView{display:none;position:fixed;inset:0;z-index:30;background:#faf6ef;overflow:auto;padding:110px 18px 40px}
+#listView.open{display:block}
+.row{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #e8ddcb;border-radius:14px;padding:14px 16px;margin:0 auto 10px;max-width:640px}
+.row .dot{width:14px;height:44px;border-radius:6px;flex:none}
+.row h3{margin:0;font-family:Georgia,serif;font-weight:normal;font-size:18px}
+.row small{color:#8a7a5c;letter-spacing:.14em;text-transform:uppercase;font-size:10px}
+.row .p{margin-left:auto;font-weight:bold;color:#5b1a6e}
+.row a{background:#1faa59;color:#fff;font-weight:bold;font-size:12px;padding:11px 14px;border-radius:999px;text-decoration:none}
+@media(max-width:480px){.panel{width:56vw;height:58vh}.arrows{bottom:118px}}
+@media(prefers-reduced-motion:reduce){body{min-height:100vh}}
+</style></head><body>
+<div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+<header><div class="logo">Ria's <span>Beauty Corner</span></div><div class="sub">Treatments · Limerick</div></header>
+<a href="index.html" style="position:fixed;top:148px;left:14px;z-index:21;background:#fff;border:1px solid #b9a8c9;border-radius:999px;padding:12px 16px;font-size:11px;letter-spacing:.14em;color:#24102b;text-decoration:none;font-weight:bold">← HOME</a>
+<nav class="chips" id="chips" aria-label="Categories"></nav>
+<nav class="toggle"><button id="btnPanels" class="on">PANELS</button><button id="btnList">LIST</button></nav>
+<main class="stage" id="stage" aria-label="Treatment panels"></main>
+<div class="arrows"><button id="prev" aria-label="Previous treatment">←</button><button id="next" aria-label="Next treatment">→</button></div>
+<div class="bottom"><div id="catLabel">Aesthetics &amp; PRP</div><div class="hint">Scroll to rotate the panels · <span id="counter">01 / 10</span></div><div class="dots" id="dots"></div></div>
+<section id="listView" aria-label="Treatment list"></section>
+<script>
+const WA='353899811760';
+const DATA=[{"cat": "Featured", "tint": "linear-gradient(165deg,rgba(140,60,150,.88),rgba(90,40,110,.93))", "items": [{"name": "Eyebrow Waxing & Tint", "price": "€25", "dur": "15 min"}, {"name": "Wispy Eyelash Extension", "price": "€65", "dur": "1 hr"}, {"name": "Hair Wash & Blow Dry", "price": "€25", "dur": "1 hr"}, {"name": "Eyelash Extension Hybrid Fill", "price": "€65", "dur": "1 hr"}, {"name": "Lip Filler — Enhance Shape 0.5ml", "price": "€150", "dur": "1 hr"}, {"name": "Eyelash Extension Refill", "price": "€30", "dur": "55 min"}]}, {"cat": "Aesthetics & PRP", "tint": "linear-gradient(165deg,rgba(123,45,139,.88),rgba(74,18,89,.93))", "items": [{"name": "Lip Filler — Enhance Shape 0.5ml", "price": "€150", "dur": "1 hr"}, {"name": "Exosomes Treatment", "price": "€150", "dur": ""}, {"name": "PRP Single Session", "price": "€150", "dur": ""}, {"name": "Polynucleotides Hair Treatment", "price": "€250", "dur": ""}, {"name": "PRP Plasma Full Face", "price": "€250", "dur": "1 hr"}, {"name": "PRP Hair Treatment", "price": "€250", "dur": "1 hr"}, {"name": "1ml to 3ml Marionette Lines Filler", "price": "€200", "dur": "2 hr"}, {"name": "1ml to 3ml Jawline Filler", "price": "€350", "dur": "2 hr"}, {"name": "1ml to 3ml Chin Filler", "price": "€150", "dur": "1 hr"}, {"name": "1ml to 3ml Cheek Enhancement Filler", "price": "€350", "dur": "1 hr"}, {"name": "Lip Filler Russian Technique", "price": "€280", "dur": "2 hr"}]}, {"cat": "Skin & Massage", "tint": "linear-gradient(165deg,rgba(201,168,106,.88),rgba(150,110,40,.92))", "items": [{"name": "Deep Cleansing Facial with Steam", "price": "€55", "dur": "1 hr"}, {"name": "Brightening Facial with LED", "price": "€80", "dur": "1 hr"}, {"name": "BB Glow Semi-Permanent Foundation", "price": "€160", "dur": "1 hr"}, {"name": "Microneedling with Deep Cleansing", "price": "€120", "dur": "1 hr"}, {"name": "Body Treatment with Scrub & Massage", "price": "€150", "dur": "1 hr 30 min"}, {"name": "Full Body Relaxation Massage", "price": "€65", "dur": "1 hr"}, {"name": "Deep Tissue Body Massage", "price": "€65", "dur": "1 hr"}, {"name": "Indian Head Massage", "price": "€35", "dur": "45 min"}, {"name": "Skin Tag Removal", "price": "€120", "dur": "1 hr"}]}, {"cat": "Nails Care", "tint": "linear-gradient(165deg,rgba(210,110,140,.87),rgba(155,60,100,.92))", "items": [{"name": "Pedicure with Massage & Scrub", "price": "€50", "dur": "1 hr"}, {"name": "Manicure with Shellac", "price": "€35", "dur": "1 hr"}, {"name": "Acrylic Nail Extensions", "price": "€50", "dur": "1 hr"}, {"name": "Gel Nail Extensions", "price": "€40", "dur": "1 hr"}, {"name": "Overlay Removals (BIAB)", "price": "€20", "dur": "20 min"}, {"name": "Shellac with Basic Nail Art", "price": "€35", "dur": "45 min"}, {"name": "File & Shape Polish", "price": "€20", "dur": "30 min"}, {"name": "Shellac with Full Nail Art", "price": "€35", "dur": "45 min"}]}, {"cat": "Hair & Styling", "tint": "linear-gradient(165deg,rgba(90,90,190,.87),rgba(45,45,135,.92))", "items": [{"name": "Hair Wash & Blow Dry", "price": "€25", "dur": "1 hr"}, {"name": "Hair Extension Consultation", "price": "Complimentary", "dur": "30 min"}, {"name": "Hair Extensions Removal + Wash & Blow Dry", "price": "€100", "dur": "1 hr 45 min"}, {"name": "3/4 Head Reapplication — 5 Packs", "price": "€120", "dur": "2 hr 45 min"}, {"name": "3/4 Head Reapplication — 4 Packs", "price": "€100", "dur": "2 hr 45 min"}, {"name": "Half Head Hair Extensions", "price": "€450", "dur": "1 hr 45 min"}, {"name": "Full Head Hair Extensions", "price": "€750", "dur": "2 hr 45 min"}, {"name": "Tape-In Hair Extensions", "price": "€280", "dur": "2 hr"}, {"name": "Japanese Hair Straightening", "price": "€220", "dur": "3 hr 30 min"}, {"name": "T-Bar Colour with Blow Dry", "price": "€80", "dur": "2 hr"}, {"name": "Full Head Highlights with Blow Dry", "price": "€180", "dur": "2 hr 30 min"}, {"name": "Wash & Blow Dry", "price": "€35", "dur": "40 min"}, {"name": "Women's Basic Haircut", "price": "€25", "dur": "40 min"}, {"name": "Hair Root Touch-Up Colour", "price": "€60", "dur": "1 hr 15 min"}]}, {"cat": "Brows, Lashes & Waxing", "tint": "linear-gradient(165deg,rgba(214,120,180,.86),rgba(160,60,130,.91))", "items": [{"name": "Eyebrow Waxing & Tint", "price": "€25", "dur": "15 min"}, {"name": "Wispy Eyelash Extension", "price": "€65", "dur": "1 hr"}, {"name": "Eyelash Extension Hybrid Fill", "price": "€65", "dur": "1 hr"}, {"name": "Eyelash Extension Refill", "price": "€30", "dur": "55 min"}, {"name": "Full Glam Party Makeup", "price": "€80", "dur": "45 min"}, {"name": "Bridal Makeup with Hairstyle", "price": "€150", "dur": "1 hr 30 min"}, {"name": "Lip Blush", "price": "€240", "dur": "1 hr 30 min"}, {"name": "Microblading Eyebrows", "price": "€280", "dur": "1 hr 30 min"}, {"name": "Ombré Brows — First Treatment", "price": "€280", "dur": "2 hr 30 min"}, {"name": "Eyebrow Top-Up (Up to 12 Months)", "price": "€80", "dur": "1 hr 30 min"}, {"name": "Lip Blush — First Treatment", "price": "€240", "dur": "2 hr"}, {"name": "Half Arm Waxing", "price": "€25", "dur": "20 min"}, {"name": "Full Arm Waxing", "price": "€40", "dur": "30 min"}, {"name": "Underarm Waxing", "price": "€20", "dur": "15 min"}, {"name": "Full Body Wax", "price": "€120", "dur": "1 hr"}, {"name": "Eyebrow Threading & Tint", "price": "€25", "dur": "30 min"}, {"name": "Eyebrow Threading", "price": "€15", "dur": "15 min"}, {"name": "Eyebrow Tint", "price": "€10", "dur": "15 min"}, {"name": "Party Lashes (4–5 Days)", "price": "€35", "dur": "35 min"}]}];
+const stage=document.getElementById('stage'),dots=document.getElementById('dots');
+const chips=document.getElementById('chips');
+let panels=[],items=[],target=0,cur=0,activeCat=0;
+const pos=['50% 22%','38% 20%','62% 24%','30% 22%','68% 26%','46% 18%','56% 24%','42% 20%'];
+function waLink(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent('Hi Ria, I would like to book '+t.name+' ('+t.price+').')}
+function build(ci){
+ activeCat=ci;const cat=DATA[ci];items=cat.items;
+ stage.innerHTML='';dots.innerHTML='';
+ panels=items.map((t,i)=>{
+  const el=document.createElement('article');el.className='panel';
+  el.innerHTML='<img src="assets/portrait.webp" alt="" style="object-position:'+pos[i%pos.length]+'"><div class="tint" style="background:'+cat.tint+'"></div>'
+   +'<div class="txt"><div class="cat">'+cat.cat+'</div><div class="name">'+t.name+'</div>'
+   +(t.dur?'<div class="dur">'+t.dur+'</div>':'')+'</div>'
+   +'<div class="price">'+t.price+'</div>'
+   +'<a class="book" target="_blank" rel="noopener" href="'+waLink(t)+'">Book WhatsApp</a>';
+  stage.appendChild(el);
+  const d=document.createElement('i');dots.appendChild(d);
+  return el;
+ });
+ document.body.style.minHeight=(items.length*65+100)+'vh';
+ [...chips.children].forEach((c,i)=>c.className=i===ci?'chip on':'chip');
+ scrollTo(0,0);target=0;cur=0;
+}
+DATA.forEach((cat,i)=>{
+ const b=document.createElement('button');b.className='chip';b.textContent=cat.cat+' ('+cat.items.length+')';
+ b.onclick=()=>{list.classList.remove('open');btnPanels.classList.add('on');btnList.classList.remove('on');build(i)};
+ chips.appendChild(b);
+});
+document.getElementById('listView').innerHTML=DATA.map(cat=>
+ '<h2 class="listcat">'+cat.cat+'</h2>'+cat.items.map(t=>
+ '<div class="row"><span class="dot" style="background:'+cat.tint+'"></span><div><small>'+cat.cat+(t.dur?' · '+t.dur:'')+'</small><h3>'+t.name+'</h3></div><span class="p">'+t.price+'</span><a target="_blank" rel="noopener" href="'+waLink(t)+'">Book</a></div>').join('')
+).join('');
+function fromScroll(){
+ const max=document.documentElement.scrollHeight-innerHeight;
+ target=max>0?(scrollY/max)*(items.length-1):0;
+}
+addEventListener('scroll',fromScroll,{passive:true});
+function go(i){
+ const max=document.documentElement.scrollHeight-innerHeight;
+ const idx=Math.max(0,Math.min(items.length-1,i));
+ scrollTo({top:(idx/(items.length-1))*max,behavior:'smooth'});
+}
+document.getElementById('next').onclick=()=>go(Math.round(target)+1);
+document.getElementById('prev').onclick=()=>go(Math.round(target)-1);
+const list=document.getElementById('listView');
+document.getElementById('btnList').onclick=()=>{list.classList.add('open');btnList.classList.add('on');btnPanels.classList.remove('on')};
+document.getElementById('btnPanels').onclick=()=>{list.classList.remove('open');btnPanels.classList.add('on');btnList.classList.remove('on')};
+const catLabel=document.getElementById('catLabel'),counter=document.getElementById('counter');
+function frame(){
+ cur+=(target-cur)*0.085;
+ if(Math.abs(target-cur)<0.0005)cur=target;
+ panels.forEach((el,i)=>{
+  const d=i-cur,ad=Math.abs(d);
+  const x=d*Math.min(innerWidth*0.62,300);
+  const rot=Math.max(-38,Math.min(38,-d*26));
+  const scale=1-Math.min(ad,2)*0.09;
+  const y=Math.min(ad,2)*26;
+  el.style.transform='translate('+x+'px,'+y+'px) rotateY('+rot+'deg) scale('+scale+')';
+  el.style.opacity=ad>2.4?0:String(1-Math.min(ad,2)*0.24);
+  el.style.zIndex=String(20-Math.round(ad*4));
+  el.style.pointerEvents=ad<0.45?'auto':'none';
+ });
+ if(items.length){
+  const idx=Math.round(cur);
+  catLabel.textContent=DATA[activeCat].cat;
+  counter.textContent=String(idx+1).padStart(2,'0')+' / '+items.length;
+  [...dots.children].forEach((d,i)=>d.className=i===idx?'on':'');
+ }
+ requestAnimationFrame(frame);
+}
+build(0);frame();
+</script></body></html>

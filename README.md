@@ -1,3 +1,3 @@
-# Ria's Beauty Corner — Treatments
+# Ria's Beauty Corner — Sample Site
 
-Floating glass panels sample: 10 treatments, scroll rotates, centre panel books via WhatsApp.
+Homepage in Venetian Spa grammar, own code. Treatments page: floating glass panels, Featured + 5 categories, 67 cards.
