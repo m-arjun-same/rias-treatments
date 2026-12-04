@@ -169,14 +169,14 @@ footer .fine{border-top:1px solid rgba(255,255,255,.35);padding-top:24px;font-si
 .glow .handle{justify-content:center;text-align:center;margin-top:38px}
 @media(max-width:640px){.tilt-stage{height:500px}.tilt-card{height:430px;margin-top:-215px}}
 
-.intro{padding:70px clamp(14px,4vw,54px) 90px;text-align:left;border-radius:0;margin-top:0}
+.intro{padding:0;text-align:left;border-radius:0;margin-top:0}
 .rr-wrap{perspective:1400px}
-.rr-panel{opacity:.25;transform:translateY(70px) scale(.965);transition:opacity 1s cubic-bezier(.22,1,.36,1);position:relative;overflow:hidden;border-radius:28px;min-height:min(82vh,760px);display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:20px;padding:clamp(34px,6vw,84px);color:#f7ead9;background:linear-gradient(115deg,#241612,#4a2c22 55%,#2b1a15);box-shadow:0 34px 80px rgba(36,16,43,.28);transform-style:preserve-3d;will-change:transform}
+.rr-panel{border-radius:0;min-height:100svh;opacity:.25;transform:translateY(70px) scale(.965);transition:opacity 1s cubic-bezier(.22,1,.36,1);position:relative;overflow:hidden;border-radius:28px;min-height:min(82vh,760px);display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:20px;padding:clamp(34px,6vw,84px);color:#f7ead9;background:linear-gradient(115deg,#241612,#4a2c22 55%,#2b1a15);box-shadow:0 34px 80px rgba(36,16,43,.28);transform-style:preserve-3d;will-change:transform}
 .rr-panel::before{content:"";position:absolute;inset:-40px;background:url(assets/facial.webp) center/cover;filter:blur(46px) brightness(.55) sepia(.5);opacity:.55}
 .rr-copy{position:relative;z-index:2}
 .rr-copy .small{color:#e8cfae;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 22px}
 .rr-title{font-family:Arial,sans-serif;font-weight:500;letter-spacing:-.03em;text-transform:none;color:#fff8ee;font-size:clamp(42px,5.6vw,76px);line-height:1.04;margin:0 0 26px;max-width:520px}
-.rr-title .ch{display:inline-block;opacity:0;transform:translateY(26px) rotate(4deg);filter:blur(6px)}
+.rr-title .ch{display:inline-block;opacity:0;transform:translate(var(--sx,0),var(--sy,26px)) rotate(var(--sr,4deg)) scale(.6);filter:blur(7px)}
 .rr-copy p.lead{color:rgba(255,240,220,.78);max-width:440px;line-height:1.65;margin:0 0 30px;opacity:0;transform:translateY(18px)}
 .rr-btn{display:inline-block;border:1px solid rgba(255,240,220,.65);color:#fff8ee;border-radius:999px;padding:14px 28px;text-decoration:none;font-size:14px;opacity:0;transform:translateY(18px);transition:background .3s,color .3s}
 .rr-btn:hover{background:#fff8ee;color:#3a2119}
@@ -224,10 +224,11 @@ header.solid .brand,header.solid nav a{color:#4a145e}
 .one-links h4{margin:0 0 14px;font-size:13px;color:#7a4a12}
 .one-links a{display:block;color:#3d1157;text-decoration:none;margin:0 0 10px;font-size:15px}
 .one-links a:hover{text-decoration:underline}
-#riaBreak{width:100%;height:clamp(180px,30vw,340px);display:block;cursor:pointer;touch-action:pan-y}
+#riaBreak{width:100%;height:clamp(300px,44vw,480px);display:block;cursor:pointer;touch-action:pan-y}
 .one-note{text-align:center;color:#6b3a7a;font-size:13px;margin:6px 0 0}
 .one-badges{display:flex;gap:18px;flex-wrap:wrap;color:#6b3a7a;font-size:13px;margin-top:34px}
 @media(max-width:760px){.one-top{grid-template-columns:1fr}.one-links{grid-template-columns:repeat(3,1fr);gap:14px}}
+.rr-panel{border-radius:0;box-shadow:none}
 @media(hover:none){.lens{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero h1 span{opacity:1;transform:none}}
 </style></head><body>
@@ -345,7 +346,7 @@ header.solid .brand,header.solid nav a{color:#4a145e}
   </div>
  </div>
  <canvas id="riaBreak" aria-label="Ria's — tap to break into pieces"></canvas>
- <p class="one-note">Tap RIA'S — it breaks into pieces, then comes back together.</p>
+ <p class="one-note">Big glass RIA — drag any letter to move it. Click a letter and it breaks into pieces. Double-tap to reset.</p>
  <div class="one-badges"><span>© 2026 Ria's Beauty Corner</span><span>Limerick, Ireland</span></div>
 </footer>
 
@@ -470,7 +471,7 @@ tiltFrame();
 
 const rrTitle=document.getElementById('rrTitle');
 rrTitle.innerHTML=rrTitle.textContent.split(' ').map(w=>'<span style="white-space:nowrap">'+[...w].map(c=>'<span class="ch">'+c+'</span>').join('')+'</span>').join(' ');
-[...rrTitle.querySelectorAll('.ch')].forEach((c,i)=>c.style.setProperty('--i',i));
+[...rrTitle.querySelectorAll('.ch')].forEach((c,i)=>{c.style.setProperty('--i',i);c.style.setProperty('--sx',(Math.random()*90-45)+'px');c.style.setProperty('--sy',(Math.random()*70-20)+'px');c.style.setProperty('--sr',(Math.random()*36-18)+'deg')});
 const rrPanel=document.getElementById('rrPanel');
 new IntersectionObserver(es=>{es.forEach(e=>{rrPanel.classList.toggle('play',e.isIntersecting)})},{threshold:.32}).observe(rrPanel);
 addEventListener('scroll',()=>{
@@ -510,56 +511,84 @@ addEventListener('resize',domPaint);domPaint();
  if(!canvas||typeof THREE==='undefined')return;
  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
  const scene=new THREE.Scene();
- const camera=new THREE.PerspectiveCamera(45,2,0.1,100);camera.position.z=14;
- let points,base,dirs,geo;
- const palette=[new THREE.Color('#4a145e'),new THREE.Color('#9a6b1f'),new THREE.Color('#c2187a'),new THREE.Color('#7b2d8b')];
- function build(){
-  const w=canvas.clientWidth,h=canvas.clientHeight;
-  renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-  camera.aspect=w/h;camera.updateProjectionMatrix();
-  const c=document.createElement('canvas');c.width=900;c.height=300;
-  const x=c.getContext('2d');x.fillStyle='#000';x.font='900 210px Arial';x.textAlign='center';x.textBaseline='middle';
-  x.fillText("RIA'S",450,158);
-  const data=x.getImageData(0,0,900,300).data;
-  const pos=[],col=[];base=[];dirs=[];
-  const step=3;
-  for(let py=0;py<300;py+=step)for(let px=0;px<900;px+=step){
-   if(data[(py*900+px)*4+3]>120){
-    const bx=(px/900-0.5)*15,by=(0.5-py/300)*5;
+ const camera=new THREE.PerspectiveCamera(42,2,0.1,100);camera.position.z=15;
+ const LETTERS=['R','I','A'];
+ const palette=['#ffffff','#e9d5ff','#f3d98b','#f9a8d4','#c4b5fd'].map(c=>new THREE.Color(c));
+ let groups=[];
+ function makeLetter(ch,cx){
+  const c=document.createElement('canvas');c.width=360;c.height=420;
+  const x=c.getContext('2d');x.fillStyle='#000';x.font='900 340px Georgia,serif';
+  x.textAlign='center';x.textBaseline='middle';x.fillText(ch,180,222);
+  const data=x.getImageData(0,0,360,420).data;
+  const pos=[],col=[],base=[],dirs=[];
+  for(let py=0;py<420;py+=4)for(let px=0;px<360;px+=4){
+   if(data[(py*360+px)*4+3]>120){
+    const bx=(px/360-0.5)*4.6,by=(0.5-py/420)*5.6;
     base.push(bx,by,0);
-    const a=Math.random()*Math.PI*2,d=1.2+Math.random()*3.4;
-    dirs.push(Math.cos(a)*d,Math.sin(a)*d,(Math.random()-0.5)*4);
+    const a=Math.random()*Math.PI*2,d=1.4+Math.random()*3.8;
+    dirs.push(Math.cos(a)*d,Math.sin(a)*d,(Math.random()-0.5)*5);
     pos.push(bx,by,0);
     const cc=palette[Math.floor(Math.random()*palette.length)];
     col.push(cc.r,cc.g,cc.b);
    }
   }
-  geo=new THREE.BufferGeometry();
+  const geo=new THREE.BufferGeometry();
   geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
   geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
-  if(points){scene.remove(points);points.geometry.dispose()}
-  points=new THREE.Points(geo,new THREE.PointsMaterial({size:w<560?0.11:0.085,vertexColors:true,transparent:true,opacity:0.96}));
-  scene.add(points);
+  const pts=new THREE.Points(geo,new THREE.PointsMaterial({size:0.085,vertexColors:true,transparent:true,opacity:0.97}));
+  pts.position.x=cx;
+  scene.add(pts);
+  return {pts,geo,base,dirs,homeX:cx,offX:0,offY:0,breakT:0,target:0};
+ }
+ function build(){
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  camera.aspect=w/h;camera.updateProjectionMatrix();
+  groups.forEach(g=>{scene.remove(g.pts);g.geo.dispose()});
+  const spread=w<560?3.4:4.3;
+  groups=LETTERS.map((ch,i)=>makeLetter(ch,(i-1)*spread));
  }
  build();addEventListener('resize',build);
- let breakT=0,target=0,auto=0;
- canvas.addEventListener('pointerdown',()=>{target=target?0:1});
- canvas.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')target=0.55});
- canvas.addEventListener('pointerleave',()=>{target=0});
- new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!auto){auto=1;target=1;setTimeout(()=>target=0,1500)}})},{threshold:.4}).observe(canvas);
+ function toWorld(e){
+  const r=canvas.getBoundingClientRect();
+  const nx=((e.clientX-r.left)/r.width)*2-1, ny=-(((e.clientY-r.top)/r.height)*2-1);
+  const vh=2*Math.tan(camera.fov*Math.PI/360)*camera.position.z;
+  return {x:nx*vh*camera.aspect/2,y:ny*vh/2};
+ }
+ let drag=null,startX=0,startY=0,moved=false;
+ canvas.addEventListener('pointerdown',e=>{
+  const w=toWorld(e);startX=e.clientX;startY=e.clientY;moved=false;
+  let best=null,bd=1e9;
+  groups.forEach(g=>{const d=Math.abs(w.x-(g.homeX+g.offX));if(d<bd){bd=d;best=g}});
+  drag={g:best,dx:w.x-(best.homeX+best.offX),dy:w.y-best.offY};
+  canvas.setPointerCapture(e.pointerId);
+ });
+ canvas.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  if(Math.hypot(e.clientX-startX,e.clientY-startY)>7)moved=true;
+  if(moved){const w=toWorld(e);drag.g.offX=w.x-drag.dx-drag.g.homeX;drag.g.offY=w.y-drag.dy}
+ });
+ canvas.addEventListener('pointerup',()=>{
+  if(drag&&!moved)drag.g.target=drag.g.target?0:1;
+  drag=null;
+ });
+ canvas.addEventListener('dblclick',()=>groups.forEach(g=>{g.offX=0;g.offY=0;g.target=0}));
  (function tick(t){
   requestAnimationFrame(tick);
-  breakT+=(target-breakT)*0.045;
-  const arr=geo.attributes.position.array;
-  const wave=Math.sin(t*0.0012)*0.05;
-  for(let i=0;i<arr.length;i+=3){
-   const k=breakT*breakT;
-   arr[i]=base[i]+dirs[i]*k;
-   arr[i+1]=base[i+1]+dirs[i+1]*k+wave*(1-k);
-   arr[i+2]=dirs[i+2]*k;
-  }
-  geo.attributes.position.needsUpdate=true;
-  points.rotation.y=Math.sin(t*0.0004)*0.06;
+  groups.forEach((g,gi)=>{
+   g.breakT+=(g.target-g.breakT)*0.05;
+   const arr=g.geo.attributes.position.array,k=g.breakT*g.breakT;
+   const wave=Math.sin(t*0.0012+gi)*0.045;
+   for(let i=0;i<arr.length;i+=3){
+    arr[i]=g.base[i]+g.dirs[i]*k;
+    arr[i+1]=g.base[i+1]+g.dirs[i+1]*k+wave*(1-k);
+    arr[i+2]=g.dirs[i+2]*k;
+   }
+   g.geo.attributes.position.needsUpdate=true;
+   g.pts.position.x=g.homeX+g.offX;
+   g.pts.position.y=g.offY;
+   g.pts.rotation.y=Math.sin(t*0.0005+gi)*0.08*(1-k);
+  });
   renderer.render(scene,camera);
  })(0);
 })();
