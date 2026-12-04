@@ -229,8 +229,29 @@ header.solid .brand,header.solid nav a{color:#4a145e}
 .one-badges{display:flex;gap:18px;flex-wrap:wrap;color:#6b3a7a;font-size:13px;margin-top:34px}
 @media(max-width:760px){.one-top{grid-template-columns:1fr}.one-links{grid-template-columns:repeat(3,1fr);gap:14px}}
 .rr-panel{border-radius:0;box-shadow:none}
+
+.review{position:relative;overflow:hidden;border-radius:36px;min-height:460px;padding:0;background:#5b4636;text-align:left}
+.review .rbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.review .rglass{position:relative;z-index:1;height:100%;min-height:460px;display:flex;flex-direction:column;padding:38px 34px 30px;background:rgba(90,70,60,.42);backdrop-filter:blur(22px) saturate(1.25);-webkit-backdrop-filter:blur(22px) saturate(1.25)}
+.review p{font-family:Arial,sans-serif;font-size:clamp(21px,1.65vw,27px);line-height:1.42;font-weight:500;color:#fff;margin:0}
+.review p .w{display:inline-block;opacity:0;transform:translateY(14px);filter:blur(5px);transition:opacity .6s,transform .6s,filter .6s}
+.review.in p .w{opacity:1;transform:none;filter:none}
+.review .rfoot{margin-top:auto;padding-top:34px;display:flex;align-items:center;gap:14px}
+.review .ravatar{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.9);color:#4a145e;display:grid;place-items:center;font-family:Georgia,serif;font-size:20px;flex:none}
+.review h3{font-family:Arial,sans-serif;font-size:17px;font-weight:500;color:#fff;margin:0}
+.review .rrole{font-size:15px;color:rgba(255,255,255,.72)}
+.review .rheart{margin-left:auto;color:#fff;font-size:22px}
+.review{text-align:left;min-height:0}.review .rglass{min-height:520px}.review h3,.review .rrole{text-align:left}.review-grid{overflow:visible;padding-top:30px}
+@media(max-width:640px){.review-grid{grid-template-columns:1fr}}
 @media(hover:none){.lens{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero h1 span{opacity:1;transform:none}}
+
+.review .rheartbadge{position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:48px;height:48px;border-radius:50%;background:#4a2c2c;display:grid;place-items:center;color:#b7e26b;font-size:22px;z-index:3}
+.review .rstars{display:inline-flex;gap:6px;margin-top:30px;padding:10px 18px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(255,255,255,.08);color:#d9f99d;font-size:16px;letter-spacing:3px}
+.review .ricons{margin-top:auto;padding-top:36px;display:flex;gap:12px}
+.review .ricons span{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;color:#fff;font-size:17px;background:rgba(255,255,255,.06)}
+.review .rpuzzle{position:absolute;right:18px;bottom:14px;font-size:64px;line-height:1;color:#d97706;transform:rotate(-18deg)}
+.review{overflow:visible}
 </style></head><body>
 <div class="progress" id="progress"></div>
 <header id="header">
@@ -367,7 +388,8 @@ const REVIEWS=[
  ['Jheimyson Alves','RIA is the best in Limerick City. She does amazing work and provides outstanding customer service. I had my highlights done with her, and I absolutely loved them.'],
  ['Greek Eros','I recently visited for an acne treatment and saw immediate improvements in my skin. The staff were very skilled and made me feel completely at ease.']
 ];
-document.getElementById('reviewGrid').innerHTML=REVIEWS.map(r=>'<article class="review reveal"><h3>'+r[0]+'</h3><p>“'+r[1]+'”</p></article>').join('');
+const RIMG=['assets/facial.webp','assets/lashes.webp','assets/hair.webp','assets/clinic.webp'];
+document.getElementById('reviewGrid').innerHTML=REVIEWS.map((r,i)=>'<article class="review reveal"><span class="rheartbadge">\u2665</span><div class="rglass"><div class="rfoot"><span class="ravatar">'+r[0][0]+'</span><div><h3>'+r[0]+'</h3><div class="rrole">Ria\'s Beauty Corner client</div></div></div><p>'+r[1].split(' ').map((w,j)=>'<span class="w" style="transition-delay:'+(j*45)+'ms">'+w+'</span>').join(' ')+'</p><div><span class="rstars">\u2665\u2665\u2665\u2665\u2665</span></div><div class="ricons"><span>\u2661</span><span>\u27a4</span><span>\u2691</span></div><span class="rpuzzle">\u2726</span></div></article>').join('');
 const header=document.getElementById('header');
 addEventListener('scroll',()=>header.classList.toggle('solid',scrollY>innerHeight*0.72),{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14});
@@ -403,7 +425,7 @@ function onScroll(){
   const wrap=document.getElementById(id);if(!wrap)return;
   const r=wrap.getBoundingClientRect();
   const p=clamp01(-r.top/(wrap.offsetHeight-vh));
-  wrap.querySelectorAll('.drift,.review').forEach((el,i)=>{
+  wrap.querySelectorAll('.drift').forEach((el,i)=>{
    const rate=el.dataset.rate?Number(el.dataset.rate):(i%2?-70:70);
    el.style.transform='translateY('+((p-0.5)*rate)+'px)';
   });
