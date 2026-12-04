@@ -1,0 +1,114 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Treatments — Ria's Beauty Corner, Limerick</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:auto}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#24102b;background:linear-gradient(#eef3f7 0 62%,#dfe8ee 62%);min-height:650vh}
+.cloud{position:fixed;background:#fff;border-radius:50%;filter:blur(3px);opacity:.9;pointer-events:none}
+.c1{width:280px;height:92px;left:-80px;top:170px}.c2{width:340px;height:112px;right:-110px;top:380px}.c3{width:230px;height:78px;left:26px;bottom:170px;opacity:.6}
+header{position:fixed;top:0;left:0;right:0;z-index:20;text-align:center;padding:22px 16px 0;pointer-events:none}
+.logo{font-family:Georgia,serif;font-size:clamp(20px,5.4vw,30px);letter-spacing:.12em;text-transform:uppercase}
+.logo span{color:#7b2d8b}
+.sub{font-size:10px;letter-spacing:.3em;color:#8a7a5c;text-transform:uppercase;margin-top:5px}
+.toggle{position:fixed;top:86px;right:14px;z-index:21;font-size:10px;letter-spacing:.14em;border:1px solid #b9a8c9;border-radius:999px;overflow:hidden;background:#fff}
+.toggle button{border:0;background:transparent;padding:9px 13px;font:inherit;cursor:pointer;min-height:44px}
+.toggle .on{background:#5b1a6e;color:#fff}
+.stage{position:fixed;inset:0;perspective:1000px;overflow:hidden}
+.panel{position:absolute;left:50%;top:50%;width:min(52vw,230px);height:min(62vh,520px);margin-left:calc(min(52vw,230px)/-2);margin-top:calc(min(62vh,520px)/-2);border-radius:8px;overflow:hidden;box-shadow:0 28px 56px rgba(70,50,100,.24);will-change:transform,opacity;color:#fff}
+.panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:luminosity;opacity:.82}
+.tint{position:absolute;inset:0}
+.txt{position:absolute;top:22px;left:20px;right:16px;z-index:2}
+.cat{font-size:10px;letter-spacing:.26em;text-transform:uppercase;opacity:.88}
+.name{font-family:Georgia,serif;font-size:clamp(24px,6vw,32px);line-height:1.12;margin-top:10px}
+.price{position:absolute;right:18px;bottom:78px;z-index:2;font-weight:bold;font-size:19px}
+.book{position:absolute;left:20px;bottom:20px;z-index:2;background:#fff;color:#5b1a6e;font-weight:bold;font-size:13px;padding:13px 16px;border-radius:999px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.bottom{position:fixed;left:0;right:0;bottom:24px;z-index:20;text-align:center;pointer-events:none;padding:0 16px}
+#catLabel{font-family:Georgia,serif;font-size:clamp(19px,5vw,27px);letter-spacing:.16em;text-transform:uppercase}
+.hint{font-size:11px;color:#6b7a88;margin-top:6px}
+.dots{display:flex;gap:7px;justify-content:center;margin-top:12px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#c3b3d1;display:block}
+.dots i.on{background:#5b1a6e;transform:scale(1.35)}
+.arrows{position:fixed;left:14px;bottom:96px;z-index:21;display:flex;gap:8px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid #b9a8c9;background:#fff;font-size:18px;cursor:pointer}
+#listView{display:none;position:fixed;inset:0;z-index:30;background:#faf6ef;overflow:auto;padding:110px 18px 40px}
+#listView.open{display:block}
+.row{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #e8ddcb;border-radius:14px;padding:14px 16px;margin:0 auto 10px;max-width:640px}
+.row .dot{width:14px;height:44px;border-radius:6px;flex:none}
+.row h3{margin:0;font-family:Georgia,serif;font-weight:normal;font-size:18px}
+.row small{color:#8a7a5c;letter-spacing:.14em;text-transform:uppercase;font-size:10px}
+.row .p{margin-left:auto;font-weight:bold;color:#5b1a6e}
+.row a{background:#1faa59;color:#fff;font-weight:bold;font-size:12px;padding:11px 14px;border-radius:999px;text-decoration:none}
+@media(max-width:480px){.panel{width:56vw;height:58vh}.arrows{bottom:118px}}
+@media(prefers-reduced-motion:reduce){body{min-height:100vh}}
+</style></head><body>
+<div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+<header><div class="logo">Ria's <span>Beauty Corner</span></div><div class="sub">Treatments · Limerick</div></header>
+<nav class="toggle"><button id="btnPanels" class="on">PANELS</button><button id="btnList">LIST</button></nav>
+<main class="stage" id="stage" aria-label="Treatment panels"></main>
+<div class="arrows"><button id="prev" aria-label="Previous treatment">←</button><button id="next" aria-label="Next treatment">→</button></div>
+<div class="bottom"><div id="catLabel">Aesthetics &amp; PRP</div><div class="hint">Scroll to rotate the panels · <span id="counter">01 / 10</span></div><div class="dots" id="dots"></div></div>
+<section id="listView" aria-label="Treatment list"></section>
+<script>
+const WA='353899811760';
+const T=[
+['Russian Lips','Aesthetics & PRP',280,'linear-gradient(165deg,rgba(123,45,139,.88),rgba(74,18,89,.93))','50% 22%'],
+['Jawline Filler','Aesthetics & PRP',350,'linear-gradient(165deg,rgba(91,26,110,.9),rgba(46,10,64,.94))','42% 20%'],
+['Polynucleotides','Aesthetics & PRP',250,'linear-gradient(165deg,rgba(150,70,170,.86),rgba(90,30,120,.92))','58% 24%'],
+['Microblading','Brows & Lashes',280,'linear-gradient(165deg,rgba(214,120,180,.86),rgba(160,60,130,.91))','30% 22%'],
+['Lip Blush','Brows & Lashes',240,'linear-gradient(165deg,rgba(226,140,170,.86),rgba(176,70,120,.91))','66% 26%'],
+['Wispy Lashes','Brows & Lashes',65,'linear-gradient(165deg,rgba(190,90,160,.86),rgba(120,40,120,.91))','50% 18%'],
+['BB Glow Facial','Skin & Massage',160,'linear-gradient(165deg,rgba(201,168,106,.88),rgba(150,110,40,.92))','38% 24%'],
+['Microneedling','Skin & Massage',120,'linear-gradient(165deg,rgba(180,140,80,.88),rgba(120,85,35,.92))','60% 20%'],
+['Bridal Makeup & Hair','Hair & Styling',150,'linear-gradient(165deg,rgba(110,80,180,.87),rgba(60,40,130,.92))','46% 22%'],
+['Japanese Straightening','Hair & Styling',220,'linear-gradient(165deg,rgba(80,110,190,.86),rgba(40,60,140,.92))','54% 18%']
+];
+const stage=document.getElementById('stage'),dots=document.getElementById('dots');
+const panels=T.map((t,i)=>{
+ const el=document.createElement('article');el.className='panel';
+ el.innerHTML=`<img src="assets/portrait.webp" alt="" style="object-position:${t[4]}"><div class="tint" style="background:${t[3]}"></div>
+ <div class="txt"><div class="cat">${t[1]}</div><div class="name">${t[0]}</div></div>
+ <div class="price">€${t[2]}</div>
+ <a class="book" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('Hi Ria, I would like to book '+t[0]+' (€'+t[2]+').')}">Book WhatsApp</a>`;
+ stage.appendChild(el);
+ const d=document.createElement('i');dots.appendChild(d);
+ return el;
+});
+document.getElementById('listView').innerHTML=T.map(t=>`<div class="row"><span class="dot" style="background:${t[3]}"></span><div><small>${t[1]}</small><h3>${t[0]}</h3></div><span class="p">€${t[2]}</span><a target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('Hi Ria, I would like to book '+t[0]+' (€'+t[2]+').')}">Book</a></div>`).join('');
+let target=0,cur=0;
+function fromScroll(){
+ const max=document.documentElement.scrollHeight-innerHeight;
+ target=max>0?(scrollY/max)*(T.length-1):0;
+}
+addEventListener('scroll',fromScroll,{passive:true});fromScroll();
+function go(i){
+ const max=document.documentElement.scrollHeight-innerHeight;
+ scrollTo({top:(Math.max(0,Math.min(T.length-1,i))/(T.length-1))*max,behavior:'smooth'});
+}
+document.getElementById('next').onclick=()=>go(Math.round(target)+1);
+document.getElementById('prev').onclick=()=>go(Math.round(target)-1);
+const list=document.getElementById('listView');
+document.getElementById('btnList').onclick=()=>{list.classList.add('open');btnList.classList.add('on');btnPanels.classList.remove('on')};
+document.getElementById('btnPanels').onclick=()=>{list.classList.remove('open');btnPanels.classList.add('on');btnList.classList.remove('on')};
+const catLabel=document.getElementById('catLabel'),counter=document.getElementById('counter');
+function frame(){
+ cur+=(target-cur)*0.085;
+ if(Math.abs(target-cur)<0.0005)cur=target;
+ panels.forEach((el,i)=>{
+  const d=i-cur,ad=Math.abs(d);
+  const x=d*Math.min(innerWidth*0.62,300);
+  const rot=Math.max(-38,Math.min(38,-d*26));
+  const scale=1-Math.min(ad,2)*0.09;
+  const y=Math.min(ad,2)*26;
+  el.style.transform=`translate(${x}px,${y}px) rotateY(${rot}deg) scale(${scale})`;
+  el.style.opacity=ad>2.4?0:String(1-Math.min(ad,2)*0.24);
+  el.style.zIndex=String(20-Math.round(ad*4));
+  el.style.pointerEvents=ad<0.45?'auto':'none';
+ });
+ const idx=Math.round(cur);
+ catLabel.textContent=T[idx][1];
+ counter.textContent=String(idx+1).padStart(2,'0')+' / 10';
+ [...dots.children].forEach((d,i)=>d.className=i===idx?'on':'');
+ requestAnimationFrame(frame);
+}
+frame();
+</script></body></html>
